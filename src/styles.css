@@ -2876,14 +2876,21 @@ body[data-page='/'] .mast-inner {
 }
 
 /* Editorial motion layers enhance the prerendered page after it is usable. */
-@supports ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
+@supports ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
   .mast-inner {
-    background-color: color-mix(in srgb, var(--surface-page) 78%, transparent);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
+    background-color: color-mix(in srgb, var(--surface-page) 84%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
   }
   .mast[data-scrolled] .mast-inner {
-    background-color: color-mix(in srgb, var(--surface-page) 89%, transparent);
+    background-color: color-mix(in srgb, var(--surface-page) 92%, transparent);
+  }
+  @media (hover: none) {
+    .mast-inner {
+      background-color: var(--nav-fallback);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
   }
 }
 @media (prefers-reduced-motion: no-preference) {

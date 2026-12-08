@@ -483,7 +483,7 @@ export function mountVaastuCompass3D(options: VaastuCompassOptions): VaastuCompa
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
-  renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.shadowMap.enabled = !isSoftwareGl;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.domElement.style.display = 'block';
@@ -1293,6 +1293,7 @@ export function mountVaastuCompass3D(options: VaastuCompassOptions): VaastuCompa
   let resettingCamera = false;
   let disposed = false;
   let frameId = 0;
+  let inView = true;
   let lastNow = performance.now();
   let simTime = 0;
 
@@ -1480,7 +1481,7 @@ export function mountVaastuCompass3D(options: VaastuCompassOptions): VaastuCompa
   }
 
   function tick() {
-    if (disposed || document.hidden) {
+    if (disposed || document.hidden || !inView) {
       frameId = 0;
       return;
     }
@@ -1495,7 +1496,7 @@ export function mountVaastuCompass3D(options: VaastuCompassOptions): VaastuCompa
   }
 
   function startLoop() {
-    if (disposed || frameId) return;
+    if (disposed || frameId || document.hidden || !inView) return;
     lastNow = performance.now();
     tick();
   }
@@ -1510,6 +1511,23 @@ export function mountVaastuCompass3D(options: VaastuCompassOptions): VaastuCompa
     }
   };
   document.addEventListener('visibilitychange', onVisibilityChange);
+  const viewObserver =
+    'IntersectionObserver' in window
+      ? new IntersectionObserver(
+          ([entry]) => {
+            inView = entry.isIntersecting;
+            if (!inView && frameId) {
+              cancelAnimationFrame(frameId);
+              clearTimeout(frameId);
+              frameId = 0;
+            } else if (inView && !document.hidden) {
+              startLoop();
+            }
+          },
+          { rootMargin: '200px 0px' },
+        )
+      : undefined;
+  viewObserver?.observe(mount);
 
   if (!isSoftwareGl) renderer.compile(scene, camera);
   startLoop();
@@ -1556,6 +1574,7 @@ export function mountVaastuCompass3D(options: VaastuCompassOptions): VaastuCompa
       controls.removeEventListener('start', onControlsStart);
       controls.removeEventListener('end', onControlsEnd);
       resizeObserver.disconnect();
+      viewObserver?.disconnect();
       controls.dispose();
       for (const item of disposables) item.dispose();
       renderer.dispose();

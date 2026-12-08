@@ -25,6 +25,7 @@ export function HomeHero() {
       <div className="wrap practice-hero-inner">
         <div className="practice-hero-copy">
           <h1 id="consultation-title">
+            <br />
             Vaastu
             <br />
             <span>for</span>

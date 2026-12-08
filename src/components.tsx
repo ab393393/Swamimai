@@ -58,21 +58,13 @@ export function Icon({
 export function Brand() {
   return (
     <a className="brand" href="/" aria-label="Swamimai Vaastu home">
-      <svg
-        className="brand-crest"
-        aria-hidden="true"
-        width="44"
-        height="44"
-        viewBox="0 0 44 44"
-        fill="none"
-      >
-        <path
-          d="M22 2C23.5 15 29 20.5 42 22C29 23.5 23.5 29 22 42C20.5 29 15 23.5 2 22C15 20.5 20.5 15 22 2Z"
-          stroke="currentColor"
-          strokeWidth="1.2"
+      <img
+        className="brand-logo"
+        src="/images/Logo.webp"
+        width="1024"
+        height="1024"
+        alt="Swamimai Vaastu"
         />
-      </svg>
-      <span className="brand-wordmark">Swamimai Vaastu</span>
     </a>
   );
 }

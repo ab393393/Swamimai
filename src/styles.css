@@ -258,6 +258,12 @@ figure {
   padding: 0.35rem 0.65rem;
   color: var(--text-primary);
 }
+.brand-logo {
+  display: block;
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
 .brand-crest {
   position: absolute;
   left: 50%;
@@ -708,6 +714,10 @@ details[open] > summary .plus::after {
 }
 .foot-top .brand-wordmark {
   font-size: clamp(1.35rem, 2.2vw, 1.78rem);
+}
+.foot-top .brand-logo {
+  width: 84px;
+  height: 84px;
 }
 .foot-top p {
   margin-top: 0.85rem;
@@ -1335,6 +1345,10 @@ details[open] > summary .plus::after {
   .brand-crest {
     width: 38px;
     height: 38px;
+  }
+  .brand-logo {
+    width: 48px;
+    height: 48px;
   }
   .nav-cta {
     font-size: 0.875rem;

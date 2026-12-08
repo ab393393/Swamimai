@@ -17,6 +17,7 @@ import { phonePattern, phoneValidationMessage, propertyTypes } from './enquiry';
 import { profile } from './profile';
 import { offerings, servicePath } from './offerings';
 import { VaastuCompassSection } from './vastu-compass-section';
+
 export function HomeHero() {
   return (
     <section className="practice-hero" aria-labelledby="consultation-title">
@@ -26,11 +27,11 @@ export function HomeHero() {
           <h1 id="consultation-title">
             Vaastu
             <br />
-            <span>
-              for <em>
-              <br />
-              homes and workplaces.</em>
-            </span>
+            <span>for</span>
+            <br />
+            <em>homes and</em>
+            <br />
+            <em>workplaces.</em>
           </h1>
           <p className="hero-subcopy">
             Non-structural Vaastu consultations for lived-in spaces, alongside personal{' '}
@@ -45,6 +46,7 @@ export function HomeHero() {
     </section>
   );
 }
+
 const featuredConsultations = [
   ['numerology', 'Numerology'],
   ['vastu', 'Vaastu'],

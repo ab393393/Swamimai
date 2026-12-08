@@ -30,7 +30,6 @@ body {
   display: block;
   width: clamp(6.5rem, 8vw, 8.5rem);
   height: auto;
-  clip-path: ellipse(49.5% 49% at 50% 50%);
 }
 h1 {
   font:

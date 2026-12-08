@@ -1486,9 +1486,6 @@ details[open] > summary .plus::after {
   }
 }
 
-.brand img {
-  clip-path: ellipse(49.5% 49% at 50% 50%);
-}
 .band-content figcaption {
   padding-top: 0.45rem;
   color: var(--text-secondary);

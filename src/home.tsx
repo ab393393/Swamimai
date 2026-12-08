@@ -25,7 +25,6 @@ export function HomeHero() {
       <div className="wrap practice-hero-inner">
         <div className="practice-hero-copy">
           <h1 id="consultation-title">
-            <br />
             Vaastu
             <br />
             <span>for</span>
@@ -42,6 +41,9 @@ export function HomeHero() {
             <StudioAction className="hero-cta" href="/appointment" label="Request a consultation" />
             <WhatsAppLink />
           </div>
+          <p className="hero-trust">
+            Thane West &amp; remote · Non-structural remedies · Daily, 11 AM–10 PM IST
+            </p>
         </div>
       </div>
     </section>

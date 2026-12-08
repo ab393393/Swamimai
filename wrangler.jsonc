@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "swamimai-vaastu",
+  "compatibility_date": "2026-01-01",
+  "main": "worker/index.ts",
+  "build": { "command": "npm run build" },
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": true, "html_handling": "none" },
+  "workers_dev": true,
+  "routes": [{ "pattern": "swamimaivaastu.com/*", "zone_name": "swamimaivaastu.com" }, { "pattern": "www.swamimaivaastu.com/*", "zone_name": "swamimaivaastu.com" }],
+  "preview_urls": true,
+  "previews": {
+    "vars": { "SITE_ENV": "staging", "PUBLIC_LAUNCH": "coming-soon" },
+    "durable_objects": { "bindings": [{ "name": "ENQUIRIES", "class_name": "EnquiryRegister" }] }
+  },
+  "vars": { "SITE_ENV": "production", "PUBLIC_LAUNCH": "coming-soon" },
+  "durable_objects": { "bindings": [{ "name": "ENQUIRIES", "class_name": "EnquiryRegister" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["EnquiryRegister"] }],
+  "env": { "staging": {
+    "name": "swamimai-vaastu-staging",
+    "routes": [],
+    "workers_dev": true,
+    "vars": { "SITE_ENV": "staging", "PUBLIC_LAUNCH": "coming-soon" },
+    "durable_objects": { "bindings": [{ "name": "ENQUIRIES", "class_name": "EnquiryRegister" }] }
+  } }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Swamimai Vaastu",
+  "description": "Interactive 3D hero and consultation preview for Swamimai Vaastu in Thane & Mumbai.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

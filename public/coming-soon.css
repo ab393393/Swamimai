@@ -1,0 +1,105 @@
+@import url('/colours.css');
+
+* {
+  box-sizing: border-box;
+}
+html {
+  background: var(--surface-page);
+  color: var(--text-primary);
+}
+body {
+  margin: 0;
+  font:
+    400 1rem/1.65 system-ui,
+    sans-serif;
+}
+.holding {
+  min-height: 100svh;
+  max-width: 78rem;
+  margin: auto;
+  padding: clamp(1.5rem, 6vw, 5.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+.logo {
+  display: inline-block;
+}
+.logo img {
+  display: block;
+  width: clamp(6.5rem, 8vw, 8.5rem);
+  height: auto;
+  clip-path: ellipse(49.5% 49% at 50% 50%);
+}
+h1 {
+  font:
+    400 clamp(3.8rem, 7.5vw, 6.8rem)/0.99 Georgia,
+    serif;
+  letter-spacing: -0.055em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  margin: clamp(2rem, 6vh, 4.25rem) 0 1.25rem;
+}
+p {
+  max-width: 30rem;
+  color: var(--text-secondary);
+  margin: 0 0 1.5rem;
+  font-size: clamp(1rem, 1.4vw, 1.16rem);
+}
+.maps {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  color: var(--text-link);
+  font-weight: 600;
+  text-underline-offset: 0.3em;
+}
+.maps:focus-visible,
+.logo:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+figure {
+  margin: 0;
+  border: 1px solid var(--accent-gold);
+  padding: 0.45rem;
+  border-radius: 52% 52% 0.25rem 0.25rem / 37% 37% 0.25rem 0.25rem;
+}
+.object {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.12;
+  object-fit: cover;
+  border-radius: inherit;
+}
+@media (max-width: 680px) {
+  .holding {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 1.75rem;
+    min-height: 100svh;
+    padding: 2.25rem 1.4rem;
+  }
+  .logo img {
+    width: 6.2rem;
+  }
+  h1 {
+    margin: 1.45rem 0 0.8rem;
+  }
+  .maps {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  p {
+    margin-bottom: 0.65rem;
+  }
+  figure {
+    max-width: 28rem;
+  }
+  .object {
+    aspect-ratio: 1.48;
+  }
+}

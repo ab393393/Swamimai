@@ -1,0 +1,62 @@
+:root {
+  color-scheme: light;
+
+  /* Brand palette */
+  --ivory: #faf7f0;
+  --ivory-light: #fffcf7;
+  --ivory-deep: #f3ede3;
+  --white: #ffffff;
+  --terracotta: #b6785c;
+  --terracotta-tint: #ebd8cc;
+  --terracotta-light: #d4a58f;
+  --terracotta-deep: #8d503b;
+  --antique-gold: #c5a059;
+  --antique-gold-light: #dfc58b;
+  --antique-gold-deep: #98732f;
+
+  /* Reading surfaces and component treatments */
+  --surface-page: var(--ivory);
+  --surface-raised: var(--ivory-light);
+  --surface-sand: var(--ivory-deep);
+  --surface-tinted: var(--terracotta-tint);
+  --surface-tinted-soft: color-mix(in srgb, var(--terracotta-tint) 55%, var(--ivory-light));
+  --surface-accent: color-mix(in srgb, var(--antique-gold-light) 26%, var(--ivory-light));
+  --surface-strong: var(--terracotta-deep);
+  --text-primary: #302a24;
+  --text-secondary: #665c52;
+  --text-on-dark: var(--white);
+  --text-on-dark-muted: var(--ivory-light);
+  --text-link: color-mix(in srgb, var(--terracotta-deep) 88%, var(--text-primary));
+  --accent-gold: var(--antique-gold);
+  --accent-gold-light: var(--antique-gold-light);
+  --accent-ink: color-mix(in srgb, var(--antique-gold-deep) 61%, var(--text-primary));
+  --border-subtle: #e4dcd0;
+  --border-tinted: var(--terracotta-light);
+  --border-control: #7f6c5c;
+  --focus-ring: var(--antique-gold-deep);
+  --focus-ring-inverse: var(--antique-gold-light);
+
+  /* Action states and translucent ivory over photography */
+  --action-primary: var(--terracotta-deep);
+  --action-hover: color-mix(in srgb, var(--terracotta-deep) 78%, var(--text-primary));
+  --action-active: color-mix(in srgb, var(--terracotta-deep) 61%, var(--text-primary));
+  --action-subtle-hover: var(--surface-accent);
+  --action-disabled: var(--ivory-deep);
+  --nav-fallback: color-mix(in srgb, var(--surface-page) 96%, transparent);
+  --hero-text-link: color-mix(in srgb, var(--text-link) 80%, var(--text-primary));
+  --hero-whatsapp-ink: color-mix(in srgb, var(--brand-whatsapp-ink) 80%, var(--text-primary));
+  --hero-scrim: color-mix(in srgb, var(--surface-page) 64%, transparent);
+  --hero-scrim-soft: color-mix(in srgb, var(--surface-page) 50%, transparent);
+  --photo-scrim: color-mix(in srgb, var(--surface-page) 74%, transparent);
+  --photo-scrim-soft: color-mix(in srgb, var(--surface-page) 67%, transparent);
+  --photo-scrim-edge: color-mix(in srgb, var(--surface-page) 22%, transparent);
+
+  /* Functional colours have their own roles. */
+  --status-error: #8b2c28;
+  --status-error-surface: #fff1ee;
+  --status-success: #315b45;
+  --status-success-surface: #edf4ee;
+  --status-warning: #785719;
+  --status-warning-surface: #fbf1d9;
+  --brand-whatsapp-ink: #185b3d;
+}

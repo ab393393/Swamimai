@@ -55,7 +55,7 @@ export function mountHero3D(root: HTMLElement): () => void {
 
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.setClearColor(0x000000, 0);
-  renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 30);
@@ -200,6 +200,7 @@ export function mountHero3D(root: HTMLElement): () => void {
   const hitPoint = new THREE.Vector3();
 
   let paused = false;
+  let inView = true;
   let disposed = false;
   let simTime = 0;
   let lastNow = performance.now();
@@ -320,7 +321,7 @@ export function mountHero3D(root: HTMLElement): () => void {
     stepScene(dt);
     renderer.render(scene, camera);
 
-    if (motionQuery.matches || paused || document.hidden) {
+    if (motionQuery.matches || paused || document.hidden || !inView) {
       frameId = 0;
       return;
     }
@@ -337,7 +338,7 @@ export function mountHero3D(root: HTMLElement): () => void {
       frameId = 0;
     }
     lastNow = performance.now();
-    if (motionQuery.matches || paused || document.hidden) {
+    if (motionQuery.matches || paused || document.hidden || !inView) {
       stepScene(0.016);
       renderer.render(scene, camera);
       return;
@@ -371,7 +372,17 @@ export function mountHero3D(root: HTMLElement): () => void {
   const onContextRestored = () => syncLoop();
   canvas.addEventListener('webglcontextlost', onContextLost);
   canvas.addEventListener('webglcontextrestored', onContextRestored);
-
+  const viewObserver =
+      'IntersectionObserver' in window
+      ? new IntersectionObserver(
+            ([entry]) => {
+              inView = entry.isIntersecting;
+              syncLoop();
+              },
+                  { rootMargin: '150px 0px' },
+        )
+    : undefined;
+  viewObserver?.observe(host);
   syncLoop();
 
   return () => {
@@ -382,6 +393,7 @@ export function mountHero3D(root: HTMLElement): () => void {
     }
     if (photoImg) photoImg.style.transform = '';
     resizer.disconnect();
+    viewObserver?.disconnect();
     host.removeEventListener('pointermove', onPointerMove);
     host.removeEventListener('pointerleave', onPointerLeave);
     host.removeEventListener('pointerdown', onPointerDown);

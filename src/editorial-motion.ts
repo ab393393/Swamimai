@@ -85,7 +85,7 @@ function enableTicker(signal: AbortSignal) {
 
 function enableScrollEffects(signal: AbortSignal) {
   const lenis = new Lenis({
-    lerp: 0.08,
+    lerp: 0.12,
     smoothWheel: true,
     autoRaf: true,
     syncTouch: false,
@@ -155,7 +155,6 @@ function enableScrollEffects(signal: AbortSignal) {
     'scroll',
     () => {
       // A native jump can arrive while Lenis is still settling a wheel gesture.
-      if (Math.abs(lenis.actualScroll - lenis.animatedScroll) > 2) resetInertia();
       schedule();
     },
     { passive: true, signal },

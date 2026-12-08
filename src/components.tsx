@@ -69,6 +69,7 @@ export function Brand() {
   );
 }
 const leftNav = [
+  ['Consultations', '/services'],
   ['Zodiac Signs', '/zodiac-signs'],
   ['Tarot', '/tarot'],
 ] as const;
@@ -239,6 +240,13 @@ export function Header({ path }: { path: string }) {
               aria-current={active(path, '/life-path-number') ? 'page' : undefined}
             >
               Life Path Number
+            </a>
+            <a
+              className="button nav-cta"
+              href="/appointment"
+              aria-current={active(path, '/appointment') ? 'page' : undefined}
+              >
+              Enquire
             </a>
           </nav>
           <details className="mobile-menu">

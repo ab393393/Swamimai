@@ -3,7 +3,7 @@ import type { Env } from './types';
 const publicAssets = new Set([
   '/favicon.ico',
   '/images/favicon.png',
-  '/images/wordmark.webp',
+  '/images/Logo.webp',
   '/images/still-life-520.webp',
   '/images/still-life-850.webp',
   '/coming-soon.css',

@@ -48,7 +48,7 @@ export const org = {
   '@id': bizId,
   name: profile.name,
   url: profile.origin,
-  logo: profile.origin + '/images/wordmark.webp',
+  logo: profile.origin + '/images/Logo.webp',
   image: profile.origin + '/images/social.jpg',
   description: 'Numerology, Vaastu and traditional consultations, crystals and Rudraksha in Thane West.',
   address: {

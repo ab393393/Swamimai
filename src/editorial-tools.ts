@@ -184,6 +184,7 @@ export async function initEditorialTools() {
     });
     nameInput.addEventListener('input', update);
     dobInput.addEventListener('change', update);
+    if (nameInput.value || dobInput.value) update();
   }
 
   // 2. Life Path dedicated calculator (/life-path-number)

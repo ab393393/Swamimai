@@ -302,7 +302,7 @@ figure {
 .foot a {
   text-decoration: none;
 }
-.wide-nav > a,
+.wide-nav > a:not(.button),
 .nav-dropdown-trigger > a {
   font: 600 0.78rem/1 var(--comfortaa);
   letter-spacing: 0.1em;
@@ -4159,3 +4159,30 @@ body[data-page='/'] .mast-inner {
 }
 
 
+
+.practice-hero-copy > .hero-trust {
+  width: fit-content;
+  max-width: 38ch;
+  padding: 0.45rem 0.7rem;
+  color: #fff;
+  background: #302a24;
+  border-radius: 4px;
+}
+.model-layout {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100%;
+}
+.model-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.model-controls button {
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .practice-hero h1 br {
+    display: none;
+  }
+}

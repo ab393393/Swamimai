@@ -120,17 +120,21 @@ export async function initEditorialTools() {
     };
 
     const update = () => {
-      const nameRes = computeNameNumbers(nameInput.value);
+      const name = nameInput.value.trim();
+      const unsupported = name.length > 0 && (!/[A-Za-z]/.test(name) || /[^A-Za-z\s.'’-]/u.test(name));
+      const nameHint = 'Enter your name in English letters, for example, Rima.';
+      nameInput.setAttribute('aria-invalid', String(unsupported));
+      const nameRes = unsupported ? null : computeNameNumbers(name);
       const dateRes = computeDateNumbers(dobInput.value);
       if (!nameRes && !dateRes) {
         results.hidden = true;
-        status.textContent =
+        status.textContent = unsupported ? nameHint :
           'Enter a full birth name or date of birth above to calculate your numbers locally.';
         return;
       }
 
       results.hidden = false;
-      status.textContent = 'Calculated locally using Pythagorean reduction (Master Numbers 11, 22, 33 preserved).';
+      status.textContent = unsupported ? nameHint : 'Calculated locally using Pythagorean reduction (Master Numbers 11, 22, 33 preserved).';
 
       const lpInfo = findLifePath(dateRes?.lifePath ?? null);
       setSlot(

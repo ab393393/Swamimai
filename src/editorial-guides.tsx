@@ -79,8 +79,9 @@ export function NumerologyGuidePage() {
         <div className="guide-tool-panel" data-numerology-calc="">
           <form className="guide-calc-form" noValidate>
             <div>
-              <label htmlFor="num-calc-name">Full birth name</label>
+              <label htmlFor="num-calc-name">Full birth name in English letters</label>
               <input
+                aria-describedby="num-calc-status"
                 id="num-calc-name"
                 name="fullName"
                 type="text"
@@ -97,7 +98,7 @@ export function NumerologyGuidePage() {
               Reveal numbers
             </button>
           </form>
-          <p className="guide-tool-status" data-calc-status="" role="status">
+          <p className="guide-tool-status" id="num-calc-status" data-calc-status="" role="status">
             Enter a name or birth date above to see your core numbers calculated locally in your browser.
           </p>
           <div className="calc-results-grid" data-calc-results="" hidden>

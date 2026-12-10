@@ -25,17 +25,17 @@ export function HomeHero() {
       <div className="wrap practice-hero-inner">
         <div className="practice-hero-copy">
           <h1 id="consultation-title">
-            Vaastu
+            Vaastu{' '}
             <br />
-            <span>for</span>
+            <span>for</span>{' '}
             <br />
-            <em>homes and</em>
+            <em>homes and</em>{' '}
             <br />
             <em>workplaces.</em>
           </h1>
           <p className="hero-subcopy">
-            Non-structural Vaastu consultations for lived-in spaces, alongside personal{' '}
-            <a href="#numerology">numerology readings</a>.
+            Explore <a href="/services">consultations and readings</a> for your home, workspace or personal questions. Try the{' '}
+            <a href="/numerology#numerology-calculator">numerology calculator</a>.
           </p>
           <div className="actions">
             <StudioAction className="hero-cta" href="/appointment" label="Request a consultation" />
@@ -43,7 +43,7 @@ export function HomeHero() {
           </div>
           <p className="hero-trust">
             Thane West &amp; remote · Non-structural remedies · Daily, 11 AM–10 PM IST
-            </p>
+          </p>
         </div>
       </div>
     </section>

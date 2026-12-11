@@ -244,9 +244,9 @@ figure {
   border-radius: 10px;
   pointer-events: auto;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: max-content minmax(max-content, 1fr) max-content;
   align-items: center;
-  column-gap: clamp(1.5rem, 4.5vw, 4.5rem);
+  column-gap: clamp(1rem, 2vw, 2rem);
 }
 .brand {
   position: relative;
@@ -282,7 +282,7 @@ figure {
   flex-wrap: nowrap;
   min-width: 0;
   align-items: center;
-  gap: clamp(1.15rem, 2.8vw, 2.75rem);
+  gap: clamp(1rem, 1.5vw, 1.5rem);
 }
 .nav-left {
   justify-self: end;
@@ -505,6 +505,8 @@ figure {
   cursor: wait;
 }
 .nav-cta {
+  flex: none;
+  white-space: nowrap;
   font-size: 0.875rem;
   padding: 0.65rem 0.9rem;
 }
@@ -1260,15 +1262,7 @@ details[open] > summary .plus::after {
     transform: translateX(4px);
   }
 }
-@media (max-width: 1040px) {
-  .mast-inner {
-    column-gap: 1.5rem;
-  }
-  .wide-nav {
-    gap: 1.15rem;
-  }
-}
-@media (max-width: 960px) {
+@media (max-width: 80rem) {
   .wide-nav {
     display: none;
   }
@@ -1865,13 +1859,6 @@ a[data-track='whatsapp']:active,
 }
 
 /* Editorial homepage */
-body[data-page='/'] .mast {
-  block-size: 0;
-  padding-block-start: 0;
-}
-body[data-page='/'] .mast-inner {
-  inset-block-start: clamp(10px, 2vw, 22px);
-}
 .practice-hero {
   --hero-espresso: #261f19;
   --hero-limestone: #d6c8b2;
@@ -1894,7 +1881,7 @@ body[data-page='/'] .mast-inner {
   display: flex;
   align-items: flex-end;
   min-block-size: calc(100svh - 72px);
-  padding-block: clamp(5.5rem, 11svh, 8.5rem) clamp(3rem, 6.5svh, 4.75rem);
+  padding-block: clamp(2.5rem, 5svh, 4rem) clamp(3rem, 6.5svh, 4.75rem);
   background: linear-gradient(180deg, var(--hero-limestone) 0%, #b9a68b 54%, var(--hero-espresso) 100%);
   text-align: left;
 }
@@ -2555,7 +2542,7 @@ body[data-page='/'] .mast-inner {
   }
   .practice-hero {
     min-block-size: calc(100svh - 68px);
-    padding-block: max(13rem, 34svh) clamp(2.5rem, 7svh, 4rem);
+    padding-block: clamp(6rem, 20svh, 11rem) clamp(2.5rem, 7svh, 4rem);
   }
   .practice-hero-inner {
     flex-direction: column;

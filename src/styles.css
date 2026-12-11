@@ -284,13 +284,14 @@ figure {
   align-items: center;
   gap: clamp(1rem, 1.5vw, 1.5rem);
 }
-.nav-left {
-  justify-self: end;
-  justify-content: flex-end;
-}
-.nav-right {
+.mast-inner > .brand {
   justify-self: start;
-  justify-content: flex-start;
+}
+.mast-inner > .wide-nav {
+  justify-self: center;
+}
+.booking-short {
+  display: none;
 }
 .wide-nav a,
 .mobile-menu a,
@@ -326,7 +327,7 @@ figure {
   box-shadow: inset 0 -2px 0 transparent;
   transition: box-shadow 180ms var(--ease-feedback);
 }
-.nav-dropdown:is(:hover, :focus-within, [data-open]) .nav-dropdown-trigger {
+.nav-dropdown[data-open] .nav-dropdown-trigger {
   box-shadow: inset 0 -2px 0 var(--focus-ring);
 }
 .nav-dropdown-trigger::after {
@@ -350,7 +351,7 @@ figure {
   cursor: pointer;
   transition: transform 180ms var(--ease-feedback), color 180ms var(--ease-feedback);
 }
-.nav-dropdown:is(:hover, :focus-within, [data-open]) .nav-dropdown-toggle {
+.nav-dropdown[data-open] .nav-dropdown-toggle {
   color: var(--text-primary);
   transform: rotate(180deg);
 }
@@ -367,19 +368,20 @@ figure {
   padding: clamp(1.75rem, 3.2vw, 2.5rem) clamp(1.75rem, 4vw, 3.5rem);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(-6px);
   pointer-events: none;
   transition:
     opacity 180ms var(--ease-feedback),
-    transform 180ms var(--ease-feedback),
     visibility 180ms var(--ease-feedback);
 }
-.nav-dropdown:is(:hover, :focus-within, [data-open]) .mega-dropdown {
+.nav-dropdown[data-open] .mega-dropdown {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0);
   pointer-events: auto;
 }
+@media (prefers-reduced-motion: reduce) {
+  .mega-dropdown, .nav-dropdown-toggle, .nav-dropdown-trigger { transition: none; }
+}
+.nav-dropdown:focus-within .mega-dropdown { transition: none; }
 .mega-dropdown-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1262,7 +1264,16 @@ details[open] > summary .plus::after {
     transform: translateX(4px);
   }
 }
-@media (max-width: 80rem) {
+@media (max-width: 62rem) {
+  .booking-full {
+    display: none;
+  }
+  .booking-short {
+    display: inline;
+  }
+  .mast-inner > .nav-cta {
+    margin-inline-start: auto;
+  }
   .wide-nav {
     display: none;
   }
@@ -1435,6 +1446,11 @@ details[open] > summary .plus::after {
   }
   .receipt {
     padding-block: 3.5rem;
+  }
+}
+@media (max-width: 30rem) {
+  .mast .brand-tagline {
+    display: none;
   }
 }
 @media (max-width: 390px) {

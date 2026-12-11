@@ -56,21 +56,16 @@ export function Icon({
     </svg>
   );
 }
-const leftNav = [
-  ['Consultations', '/services'],
-  ['Zodiac Signs', '/zodiac-signs'],
-  ['Tarot', '/tarot'],
-] as const;
-const rightNav = [
+const mobileNav = [
+  ['Vaastu', '/services/vastu'],
   ['Numerology', '/numerology'],
+  ['Tarot', '/tarot'],
+  ['All services', '/services'],
   ['Life Path Number', '/life-path-number'],
-] as const;
-const mobileSecondaryNav = [
-  ['Consultations', '/services'],
+  ['Zodiac Signs', '/zodiac-signs'],
   ['Crystals & Rudraksha', '/products'],
   ['About', '/about'],
   ['Contact', '/contact'],
-  ['Request a consultation', '/appointment'],
 ] as const;
 const active = (path: string, href: string) => path === href || path.startsWith(href + '/');
 
@@ -108,15 +103,9 @@ export function Header({ path }: { path: string }) {
       </a>
       <header className="mast">
         <div className="wrap mast-inner">
-          <nav className="wide-nav nav-left" aria-label="Astrology and Tarot navigation">
-            {leftNav.map(([label, href]) => (
-              <a key={href} href={href} aria-current={active(path, href) ? 'page' : undefined}>
-                {label}
-              </a>
-            ))}
-          </nav>
           <Brand />
-          <nav className="wide-nav nav-right" aria-label="Numerology navigation">
+          <nav className="wide-nav" aria-label="Main navigation">
+            <a href="/services/vastu" aria-current={path === '/services/vastu' ? 'page' : undefined}>Vaastu</a>
             <div className="nav-dropdown" data-nav-dropdown="">
               <div className="nav-dropdown-trigger">
                 <a href="/numerology" aria-current={active(path, '/numerology') ? 'page' : undefined}>
@@ -223,20 +212,13 @@ export function Header({ path }: { path: string }) {
                 </div>
               </div>
             </div>
-            <a
-              href="/life-path-number"
-              aria-current={active(path, '/life-path-number') ? 'page' : undefined}
-            >
-              Life Path Number
-            </a>
-            <a
-              className="button nav-cta"
-              href="/appointment"
-              aria-current={active(path, '/appointment') ? 'page' : undefined}
-              >
-              Enquire
-            </a>
+            <a href="/tarot" aria-current={active(path, '/tarot') ? 'page' : undefined}>Tarot</a>
+            <a href="/services" aria-current={path === '/services' ? 'page' : undefined}>All services</a>
           </nav>
+          <a className="button nav-cta" href="/appointment" aria-current={path === '/appointment' ? 'page' : undefined}>
+            <span className="booking-full">Request a consultation</span>
+            <span className="booking-short">Enquire</span>
+          </a>
           <details className="mobile-menu">
             <summary aria-label="Navigation menu">
               <span>Menu</span>
@@ -246,14 +228,8 @@ export function Header({ path }: { path: string }) {
               <a href="/" aria-current={path === '/' ? 'page' : undefined}>
                 Home <Arrow />
               </a>
-              {[...leftNav, ...rightNav].map(([label, href]) => (
-                <a key={href} href={href} aria-current={active(path, href) ? 'page' : undefined}>
-                  {label}
-                  <Arrow />
-                </a>
-              ))}
-              {mobileSecondaryNav.map(([label, href]) => (
-                <a key={href} href={href} aria-current={active(path, href) ? 'page' : undefined}>
+              {mobileNav.map(([label, href]) => (
+                <a key={href} href={href} aria-current={path === href ? 'page' : undefined}>
                   {label}
                   <Arrow />
                 </a>

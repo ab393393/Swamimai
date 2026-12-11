@@ -33,12 +33,6 @@ for (const dropdown of document.querySelectorAll<HTMLElement>('[data-nav-dropdow
     toggleBtn?.setAttribute('aria-expanded', String(open));
   };
 
-  dropdown.addEventListener('pointerenter', (e) => {
-    if (e.pointerType !== 'touch') setOpen(true);
-  });
-  dropdown.addEventListener('pointerleave', (e) => {
-    if (e.pointerType !== 'touch') setOpen(false);
-  });
   toggleBtn?.addEventListener('click', (e) => {
     e.stopPropagation();
     setOpen(!dropdown.hasAttribute('data-open'));

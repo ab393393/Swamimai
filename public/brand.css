@@ -1,0 +1,20 @@
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  max-width: 100%;
+  text-decoration: none;
+}
+.brand-logo {
+  display: block;
+  width: var(--badge-size, 3.75rem);
+  height: auto;
+  flex: none;
+}
+.brand-tagline {
+  max-width: 16ch;
+  color: #352477;
+  font: 600 0.8125rem/1.35 system-ui, sans-serif;
+  text-align: left;
+  text-wrap: balance;
+}

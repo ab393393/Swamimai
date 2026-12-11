@@ -1,3 +1,4 @@
+import { Brand } from './brand';
 import React from 'react';
 import { Button as AstryxButton } from '@astryxdesign/core/Button';
 import { serviceGuides } from './service-guides';
@@ -53,19 +54,6 @@ export function Icon({
     >
       <path d={paths[kind]} />
     </svg>
-  );
-}
-export function Brand() {
-  return (
-    <a className="brand" href="/" aria-label="Swamimai Vaastu home">
-      <img
-        className="brand-logo"
-        src="/images/Logo.webp"
-        width="1024"
-        height="1024"
-        alt="Swamimai Vaastu"
-        />
-    </a>
   );
 }
 const leftNav = [

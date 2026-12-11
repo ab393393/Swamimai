@@ -1,3 +1,4 @@
+import { Brand } from './brand';
 import React from 'react';
 import { photos, profile } from './profile';
 
@@ -30,9 +31,7 @@ export function HoldingPage({ themeColor, script }: { themeColor?: string; scrip
       <body>
         <main className="holding">
           <div className="notice">
-            <a className="logo" href="/" aria-label="Swamimai Vaastu home">
-              <img src="/images/Logo.webp" width="1024" height="1024" alt="Swamimai Vaastu" />
-            </a>
+            <Brand />
             <h1>Coming soon</h1>
             <p>Our new website for numerology, Vaastu and personal readings is on its way.</p>
             <a className="maps" href={profile.map}>

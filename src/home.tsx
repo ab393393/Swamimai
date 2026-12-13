@@ -1,5 +1,4 @@
 import React from 'react';
-import { CosmicAura } from './cosmic-aura';
 import {
   Arrow,
   Button,
@@ -9,7 +8,6 @@ import {
   IllustrationCaption,
   WhatsAppLink,
   EnquirySubmit,
-  StudioAction,
 } from './components';
 import { generalFaq } from './information';
 import { articles } from './journal';
@@ -20,31 +18,26 @@ import { VaastuCompassSection } from './vastu-compass-section';
 
 export function HomeHero() {
   return (
-    <section className="practice-hero" aria-labelledby="consultation-title">
-      <CosmicAura />
-      <div className="wrap practice-hero-inner">
-        <div className="practice-hero-copy">
-          <h1 id="consultation-title">
-            Vaastu{' '}
-            <br />
-            <span>for</span>{' '}
-            <br />
-            <em>homes and</em>{' '}
-            <br />
-            <em>workplaces.</em>
-          </h1>
-          <p className="hero-subcopy">
-            Explore <a href="/services">consultations and readings</a> for your home, workspace or personal questions. Try the{' '}
-            <a href="/numerology#numerology-calculator">numerology calculator</a>.
-          </p>
-          <div className="actions">
-            <StudioAction className="hero-cta" href="/appointment" label="Request a consultation" />
-            <WhatsAppLink />
-          </div>
-          <p className="hero-trust">
-            Thane West &amp; remote · Non-structural remedies · Daily, 11 AM–10 PM IST
-          </p>
+    <section className="studio-hero" aria-labelledby="consultation-title">
+      <div className="studio-hero-intro">
+        <h1 id="consultation-title">
+          <span>Vaastu for the spaces</span>{' '}
+          <em>you live and work in.</em>
+        </h1>
+        <p className="studio-hero-description">
+          Explore <a href="/services">consultations and readings</a> for your home, workspace or personal questions.
+          You can also try our <a href="/numerology#numerology-calculator">numerology calculator</a>.
+        </p>
+        <div className="studio-hero-actions">
+          <a className="studio-hero-book" href="/appointment">Request a consultation <Arrow /></a>
+          <WhatsAppLink />
         </div>
+        <p className="studio-hero-details">Thane West &amp; remote · Non-structural remedies · Daily, 11 AM–10 PM IST</p>
+      </div>
+      <div className="studio-hero-gallery" aria-hidden="true">
+        <div><Picture name="numbers" decorative sizes="28vw" /></div>
+        <div><Picture name="practice" decorative priority sizes="(max-width: 640px) 62vw, 43vw" /></div>
+        <div><Picture name="cards" decorative sizes="28vw" /></div>
       </div>
     </section>
   );

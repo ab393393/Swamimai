@@ -453,27 +453,19 @@ test('answer-first copy and visible FAQ details match structured data', async ({
   });
 });
 
-test('Cosmic Aura supports motion preferences and the calendar displays a static festival message', async ({
+test('Hero gallery supports motion preferences and the calendar displays a static festival message', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
-  const aura = page.locator('.cosmic-aura');
-  await expect(aura).toHaveAttribute('aria-hidden', 'true');
-  await expect(aura).toHaveAttribute('data-drawing', '');
-  expect((await aura.locator('i').allTextContents()).sort()).toEqual(
-    ['E', 'W', 'N', 'S', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'].sort(),
-  );
-  await page.getByRole('button', { name: 'Pause background motion' }).click();
-  await expect(aura).not.toHaveAttribute('data-drawing', '');
-  await page.getByRole('button', { name: 'Resume background motion' }).click();
-  await expect(aura).toHaveAttribute('data-drawing', '');
+  const gallery = page.locator('.studio-hero-gallery');
+  await expect(gallery.locator('img')).toHaveCount(3);
+  await expect(gallery.locator('div').first()).toHaveCSS('animation-name', 'hero-arrive');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(aura).not.toHaveAttribute('data-drawing', '');
-  await expect(aura.locator('i').first()).toBeVisible();
+  await expect(gallery.locator('div').first()).toHaveCSS('animation-name', 'none');
   await expect(page).toHaveTitle('Numerology & Vaastu in Thane West | Swamimai Vaastu');
-  await expect(page.locator('h1')).toHaveText('Vaastu for homes and workplaces.');
+  await expect(page.locator('h1')).toHaveText('Vaastu for the spaces you live and work in.');
   for (const name of [
     'Choose a consultation',
     'Vaastu consultations',
@@ -490,11 +482,11 @@ test('Cosmic Aura supports motion preferences and the calendar displays a static
     page.locator('.scope-grid').getByRole('link', { name: 'Residential Vaastu' }),
   ).toHaveAttribute('href', '/services/vastu#residential');
   await expect(
-    page.locator('.practice-hero').getByRole('link', { name: 'Chat on WhatsApp' }),
+    page.locator('.studio-hero').getByRole('link', { name: 'Chat on WhatsApp' }),
   ).toHaveAttribute('href', 'https://wa.me/919769590257');
   await expect(
-    page.locator('.practice-hero').getByRole('link', { name: 'numerology readings' }),
-  ).toHaveAttribute('href', '#numerology');
+    page.locator('.studio-hero').getByRole('link', { name: 'numerology calculator' }),
+  ).toHaveAttribute('href', '/numerology#numerology-calculator');
   const numerology = page.getByRole('region', { name: 'Numerology consultations in Thane West' });
   for (const [name, href] of [
     ['Full numerology reading', '/services/numerology'],
@@ -515,7 +507,7 @@ test('Cosmic Aura supports motion preferences and the calendar displays a static
     await expect(choices.getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
   }
   await expect(
-    page.locator('.practice-hero').getByRole('link', { name: 'Request a consultation' }),
+    page.locator('.studio-hero').getByRole('link', { name: 'Request a consultation' }),
   ).toHaveAttribute('href', '/appointment');
   await page.clock.setFixedTime(new Date('2026-12-02T12:00:00Z'));
   await page.setViewportSize({ width: 320, height: 740 });
@@ -565,8 +557,8 @@ test('mobile navigation fits at 320px with enlarged text and dismisses when focu
     page.locator('.nav-cta'),
     navButton,
     menu.locator('nav'),
-    page.locator('.practice-hero h1'),
-    page.locator('.practice-hero .hero-cta'),
+    page.locator('.studio-hero h1'),
+    page.locator('.studio-hero-book'),
   ]) {
     const bounds = await locator.boundingBox();
     expect(bounds?.x).toBeGreaterThanOrEqual(0);
@@ -694,7 +686,7 @@ test('services and WhatsApp use pointer feedback while keyboard and reduced moti
   await page.keyboard.press('Enter');
   await expect(disclosure).not.toHaveAttribute('open', '');
   expect(await duration()).toBe('0s');
-  const whatsapp = page.locator('.practice-hero [data-track="whatsapp"]');
+  const whatsapp = page.locator('.studio-hero [data-track="whatsapp"]');
   const arrow = whatsapp.locator('svg');
   await whatsapp.hover();
   await expect(whatsapp).toHaveCSS('text-decoration-line', 'underline');

@@ -31,9 +31,7 @@ export function HomeHero() {
         <div className="studio-hero-actions">
           <a className="studio-hero-book" href="/appointment">Request a consultation <Arrow /></a>
           <WhatsAppLink />
-        </div>
-        <p className="studio-hero-details">Thane West &amp; remote · Non-structural remedies · Daily, 11 AM–10 PM IST</p>
-      <div className="studio-hero-gallery" aria-hidden="true">
+        <div className="studio-hero-gallery" aria-hidden="true">
         <div><Picture name="numbers" decorative sizes="28vw" /></div>
         <div><Picture name="practice" decorative priority sizes="(max-width: 640px) 62vw, 43vw" /></div>
         <div><Picture name="cards" decorative sizes="28vw" /></div>

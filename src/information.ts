@@ -94,15 +94,15 @@ export const policies: Record<string, { title: string; intro: string; sections: 
     intro: 'Ask about the terms of your particular appointment or order before paying.',
     sections: [
       [
-        'Changing an appointment request',
+        'Enquiry · changing your preferred date',
         'If you have sent an enquiry and need to change the preferred date, contact the practice and quote your enquiry reference. Your preferred time becomes a booking only when both sides confirm it.',
       ],
       [
-        'Confirmed sessions',
+        'Confirmed session · reschedule or cancel',
         'Ask for the cancellation window, rescheduling options and any applicable fee in writing before confirming a paid session. The website does not set a blanket refund period.',
       ],
       [
-        'Product orders',
+        'Product order · confirm return arrangements',
         'Confirm the exact piece, delivery or collection terms and the return arrangements with the practice before payment. For an existing order, keep the original confirmation and reply through the agreed contact channel.',
       ],
     ],

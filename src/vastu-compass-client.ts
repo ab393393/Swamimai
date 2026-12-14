@@ -25,13 +25,6 @@ export async function initVaastuCompass() {
   const roots = document.querySelectorAll<HTMLElement>('[data-vastu-compass]');
   if (!roots.length) return;
 
-  let mountCompassModule: typeof import('./vastu-compass-3d') | undefined;
-  try {
-    mountCompassModule = await import('./vastu-compass-3d');
-  } catch {
-    mountCompassModule = undefined;
-  }
-
   for (const root of roots) {
     const canvasMount = root.querySelector<HTMLElement>('[data-compass-canvas]');
     const dockWrap = root.querySelector<HTMLElement>('[data-compass-dock]');
@@ -201,37 +194,13 @@ export async function initVaastuCompass() {
       }, 1400);
     };
 
-    if (canvasMount && mountCompassModule) {
-      try {
-        controller = mountCompassModule.mountVaastuCompass3D({
-          mount: canvasMount,
-          initialZone: activeZone,
-          initialHeading: currentDeg,
-          onSelectZone(zoneId) {
-            renderReadout(zoneId);
-          },
-          onChangeHeading(deg) {
-            if (liveActive) stopLiveCompass(false);
-            updateFacingReadout(deg);
-          },
-        });
-      } catch {
-        canvasMount.innerHTML =
-          '<p class="vastu-fallback-msg">Interactive 3D view is unavailable on this browser; use the directional controls below to explore every Vaastu zone.</p>';
-      }
-    }
-
     for (const btn of zoneButtons) {
       btn.addEventListener('click', () => {
         const id = btn.dataset.zoneBtn as VaastuZoneId | undefined;
         if (!id) return;
         if (liveActive) stopLiveCompass(false);
         renderReadout(id);
-        controller?.selectZone(id, id !== 'CENTER');
-        if (id !== 'CENTER') {
-          const z = VAASTU_ZONE_MAP[id];
-          if (z) updateFacingReadout(z.angleDeg);
-        }
+        controller?.selectZone(id, false);
       });
     }
 
@@ -275,6 +244,25 @@ export async function initVaastuCompass() {
       dockWrap?.toggleAttribute('data-collapsed', !next);
       if (dockBody) dockBody.hidden = !next;
     });
+
+    if (canvasMount) {
+      try {
+        const mountCompassModule = await import('./vastu-compass-3d');
+        controller = mountCompassModule.mountVaastuCompass3D({
+          mount: canvasMount,
+          initialZone: activeZone,
+          initialHeading: currentDeg,
+          onSelectZone(zoneId) {
+            renderReadout(zoneId);
+          },
+
+        });
+        controller.setShowFlows(flowToggle?.getAttribute('aria-pressed') !== 'false');
+      } catch {
+        canvasMount.innerHTML =
+          '<p class="vastu-fallback-msg">Interactive 3D view is unavailable on this browser; use the directional controls below to explore every Vaastu zone.</p>';
+      }
+    }
 
     window.addEventListener(
       'pagehide',

@@ -134,6 +134,7 @@ export async function initEditorialTools() {
       }
 
       results.hidden = false;
+      results.querySelector<HTMLElement>('[data-personal-year-label]')!.textContent = dateRes ? '· ' + dateRes.currentYear : '';
       status.textContent = unsupported ? nameHint : 'Calculated locally using Pythagorean reduction (Master Numbers 11, 22, 33 preserved).';
 
       const lpInfo = findLifePath(dateRes?.lifePath ?? null);
@@ -182,9 +183,11 @@ export async function initEditorialTools() {
       e.preventDefault();
       update();
     });
-    nameInput.addEventListener('input', update);
-    dobInput.addEventListener('change', update);
-    if (nameInput.value || dobInput.value) update();
+    form.addEventListener('input', () => {
+      results.hidden = true;
+      status.textContent = 'Select Reveal numbers to calculate your results.';
+      nameInput.removeAttribute('aria-invalid');
+    });
   }
 
   // 2. Life Path dedicated calculator (/life-path-number)
@@ -210,6 +213,7 @@ export async function initEditorialTools() {
       if (!info) return;
 
       output.hidden = false;
+      output.querySelector<HTMLAnchorElement>('[data-lp-link]')!.href = '#path-' + info.num;
       numEl.textContent = String(info.num);
       titleEl.textContent = `Life Path ${info.num}: ${info.title}`;
       stepsEl.textContent = `Month ${calc.month} -> ${calc.rMonth} · Day ${calc.day} -> ${calc.rDay} · Year ${calc.year} -> ${calc.rYear} · Sum ${calc.rawTotal} -> ${calc.lifePath}`;
@@ -221,8 +225,9 @@ export async function initEditorialTools() {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       render();
+      if (!output.hidden) output.focus();
     });
-    dobInput.addEventListener('change', render);
+    form.addEventListener('input', () => { output.hidden = true; });
   }
 
   // 3. Interactive Tarot Reflection Spread + Major Arcana filter (/tarot)
@@ -291,6 +296,7 @@ export async function initEditorialTools() {
     btnReset.addEventListener('click', () => {
       spread.replaceChildren();
       spread.hidden = true;
+      btnOne.focus();
       btnReset.hidden = true;
       status.textContent =
         'Select “Draw 1 card” for a single daily focus or “Draw 3-card spread” for Situation · Tension · Guidance.';
@@ -303,13 +309,19 @@ export async function initEditorialTools() {
   if (arcanaWrap && arcanaInput && arcanaGrid) {
     arcanaWrap.hidden = false;
     const cards = Array.from(arcanaGrid.querySelectorAll<HTMLElement>('[data-arcana-card]'));
-    arcanaInput.addEventListener('input', () => {
+    const clear = arcanaWrap.querySelector<HTMLButtonElement>('[data-arcana-clear]')!;
+    const feedback = arcanaWrap.querySelector<HTMLElement>('[data-arcana-empty]')!;
+    const filter = () => {
       const q = arcanaInput.value.trim().toLowerCase();
       for (const card of cards) {
         const text = card.dataset.search || '';
         card.hidden = q ? !text.includes(q) : false;
       }
-    });
+      clear.hidden = !q;
+      feedback.textContent = cards.every(card => card.hidden) ? 'No cards match your search.' : '';
+    };
+    arcanaInput.addEventListener('input', filter);
+    clear.addEventListener('click', () => { arcanaInput.value = ''; filter(); arcanaInput.focus(); });
   }
 
   // 4. Zodiac Sign Element Filter & Opening Celestial Animation (/zodiac-signs)
@@ -319,119 +331,30 @@ export async function initEditorialTools() {
   const zodiacStatus = document.querySelector<HTMLElement>('[data-zodiac-status]');
   const replayBtn = document.querySelector<HTMLButtonElement>('[data-zodiac-replay]');
 
-  let gsapLib: typeof import('gsap').default | undefined;
-  if (zodiacHero && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    try {
-      gsapLib = (await import('gsap')).default;
-    } catch {
-      gsapLib = undefined;
-    }
-  }
-
-  const playWheelSequence = (withPageIntro: boolean) => {
-    if (!gsapLib || !zodiacHero) return;
-    const gsap = gsapLib;
-
-    if (withPageIntro) {
-      const titleEl = zodiacHero.querySelector<HTMLElement>('[data-zodiac-title]');
-      const eyebrowEl = zodiacHero.querySelector<HTMLElement>('[data-zodiac-eyebrow]');
-      const leadEl = zodiacHero.querySelector<HTMLElement>('[data-zodiac-lead]');
-      const actionsEl = zodiacHero.querySelector<HTMLElement>('[data-zodiac-actions]');
-
-      if (titleEl && !titleEl.dataset.splitDone) {
-        const text = (titleEl.textContent || '').trim();
-        titleEl.dataset.splitDone = 'true';
-        titleEl.textContent = '';
-        const words = text.split(/\s+/);
-        words.forEach((word, wIdx) => {
-          const wordSpan = document.createElement('span');
-          wordSpan.className = 'zodiac-word';
-          for (const ch of word) {
-            const chSpan = document.createElement('span');
-            chSpan.className = 'zodiac-char';
-            chSpan.textContent = ch;
-            wordSpan.appendChild(chSpan);
-          }
-          titleEl.appendChild(wordSpan);
-          if (wIdx < words.length - 1) {
-            titleEl.appendChild(document.createTextNode(' '));
-          }
-        });
-      }
-
-      const chars = zodiacHero.querySelectorAll('.zodiac-char');
-      if (eyebrowEl) {
-        gsap.fromTo(eyebrowEl, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' });
-      }
-      if (chars.length) {
-        gsap.fromTo(
-          chars,
-          { opacity: 0, y: 10 },
-          { opacity: 1, y: 0, duration: 0.48, stagger: 0.013, ease: 'power2.out', delay: 0.06 },
-        );
-      }
-      if (leadEl) {
-        gsap.fromTo(
-          leadEl,
-          { opacity: 0, y: 10 },
-          { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out', delay: 0.25 },
-        );
-      }
-      if (actionsEl) {
-        gsap.fromTo(
-          actionsEl,
-          { opacity: 0, y: 10 },
-          { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out', delay: 0.35 },
-        );
-      }
-
-      const cards = zodiacGrid?.querySelectorAll<HTMLElement>('.zodiac-card');
-      if (cards?.length) {
-        gsap.fromTo(
-          cards,
-          { opacity: 0, y: 12 },
-          { opacity: 1, y: 0, duration: 0.68, stagger: 0.055, ease: 'power2.out', delay: 0.22 },
-        );
-      }
-    }
-
-    const wheelTl = gsap.timeline({ defaults: { ease: 'power4.out' } });
-    wheelTl
-      .set('[data-zodiac-center]', { scale: 0, opacity: 0, svgOrigin: '248 248' })
-      .set('#zodiac-ring-5', { opacity: 0, scale: 0, rotation: -15, svgOrigin: '248 248' })
-      .set('#zodiac-ring-4', { opacity: 0, scale: 0, rotation: 30, svgOrigin: '248 248' })
-      .set('#zodiac-ring-3', { opacity: 0, scale: 0, rotation: -45, svgOrigin: '248 248' })
-      .set('#zodiac-ring-2', { opacity: 0, scale: 0, rotation: 60, svgOrigin: '248 248' })
-      .set('#zodiac-ring-1', { opacity: 0, scale: 0, rotation: -75, svgOrigin: '248 248' })
-      .to('[data-zodiac-center]', { scale: 1, opacity: 1, duration: 0.9 }, 0)
-      .to('#zodiac-ring-5', { opacity: 1, scale: 1, rotation: -7.5, duration: 1.5 }, 0.04)
-      .to('#zodiac-ring-4', { opacity: 1, scale: 1, rotation: 15, duration: 1.5 }, 0.08)
-      .to('#zodiac-ring-3', { opacity: 1, scale: 1, rotation: -22.5, duration: 1.5 }, 0.12)
-      .to('#zodiac-ring-2', { opacity: 1, scale: 1, rotation: 30, duration: 1.5 }, 0.16)
-      .to('#zodiac-ring-1', { opacity: 1, scale: 1, rotation: -37.5, duration: 1.5 }, 0.2)
-      .to(
-        ['#zodiac-ring-5', '#zodiac-ring-4', '#zodiac-ring-3', '#zodiac-ring-2', '#zodiac-ring-1'],
-        { rotation: 0, duration: 2.2 },
-        0.78,
-      );
-  };
-
-  if (zodiacHero && gsapLib) {
-    playWheelSequence(true);
-    replayBtn?.addEventListener('click', () => playWheelSequence(false));
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  if (zodiacHero && replayBtn && typeof Element.prototype.animate === 'function') {
+    let animations: Animation[] = [];
+    const replay = () => {
+      animations.forEach(animation => animation.cancel());
+      animations = [];
+      if (!motion.matches) return;
+      zodiacHero.querySelectorAll<SVGElement>('[id^="zodiac-ring-"]').forEach((ring, i) => {
+        ring.style.transformOrigin = '248px 248px';
+        animations.push(ring.animate([
+          { transform: 'rotate('+ (i % 2 ? 12 : -12) +'deg)', opacity: .65 },
+          { transform: 'rotate(0)', opacity: 1 },
+        ], { duration: 650 + i * 45, easing: 'ease-out' }));
+      });
+    };
+    const sync = () => { replayBtn.hidden = !motion.matches; replay(); };
+    motion.addEventListener('change', sync);
+    replayBtn.addEventListener('click', replay);
+    sync();
   }
 
   if (zodiacFilter && zodiacGrid && zodiacStatus) {
     const buttons = Array.from(zodiacFilter.querySelectorAll<HTMLButtonElement>('[data-element-filter]'));
     const cards = Array.from(zodiacGrid.querySelectorAll<HTMLElement>('.zodiac-card'));
-    const elementAngles: Record<string, number> = {
-      All: 0,
-      Fire: 30,
-      Earth: -30,
-      Air: 60,
-      Water: -60,
-    };
-
     for (const btn of buttons) {
       btn.addEventListener('click', () => {
         const element = btn.dataset.elementFilter || 'All';
@@ -440,29 +363,15 @@ export async function initEditorialTools() {
           b.classList.toggle('is-active', active);
           b.setAttribute('aria-pressed', String(active));
         }
-        const visibleCards: HTMLElement[] = [];
         for (const card of cards) {
           const match = element === 'All' || card.dataset.element === element;
           card.hidden = !match;
-          if (match) visibleCards.push(card);
         }
         zodiacStatus.textContent =
           element === 'All'
             ? 'Showing all 12 signs across Fire, Earth, Air, and Water.'
-            : `Showing ${visibleCards.length} ${element} signs.`;
+            : `Showing ${cards.filter(card => !card.hidden).length} ${element} signs.`;
 
-        if (gsapLib) {
-          const rot = elementAngles[element] ?? 0;
-          gsapLib.to('#zodiac-ring-4', { rotation: rot, duration: 1.2, ease: 'power3.out', svgOrigin: '248 248' });
-          gsapLib.to('#zodiac-ring-2', { rotation: -rot * 0.75, duration: 1.2, ease: 'power3.out', svgOrigin: '248 248' });
-          if (visibleCards.length) {
-            gsapLib.fromTo(
-              visibleCards,
-              { opacity: 0, y: 10 },
-              { opacity: 1, y: 0, duration: 0.45, stagger: 0.04, ease: 'power2.out' },
-            );
-          }
-        }
       });
     }
   }

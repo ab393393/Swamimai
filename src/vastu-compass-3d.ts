@@ -9,7 +9,6 @@ export interface VaastuCompassOptions {
   initialZone?: VaastuZoneId;
   initialHeading?: number;
   onSelectZone?: (zoneId: VaastuZoneId) => void;
-  onChangeHeading?: (headingDeg: number) => void;
 }
 
 export interface VaastuCompassController {
@@ -471,7 +470,7 @@ function createCardinalFinialGeometry(): THREE.ExtrudeGeometry {
 }
 
 export function mountVaastuCompass3D(options: VaastuCompassOptions): VaastuCompassController {
-  const { mount, initialZone = 'NE', initialHeading = 0, onSelectZone, onChangeHeading } = options;
+  const { mount, initialZone = 'NE', initialHeading = 0, onSelectZone } = options;
   const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
   const isSoftwareGl = detectSoftwareGl();
 
@@ -1340,13 +1339,6 @@ export function mountVaastuCompass3D(options: VaastuCompassOptions): VaastuCompa
     if (hit) {
       activeZone = hit;
       syncCalloutSprite(hit);
-      if (hit !== 'CENTER') {
-        const z = VAASTU_ZONE_MAP[hit];
-        if (z) {
-          targetHeadingDeg = z.angleDeg;
-          onChangeHeading?.(z.angleDeg);
-        }
-      }
       onSelectZone?.(hit);
     }
   };

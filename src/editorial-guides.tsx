@@ -71,8 +71,7 @@ export function NumerologyGuidePage() {
             <p className="guide-eyebrow">Interactive Tool</p>
             <h2 id="calc-heading">Pythagorean Numerology Calculator</h2>
             <p>
-              Enter your full birth name and date of birth to compute your five core numbers—Life
-              Path, Expression, Soul Urge, Personality, and Personal Year.
+              Use your birth name for Expression, Soul Urge and Personality. Use your birth date for Life Path and Personal Year. Enter either or both, then select Reveal numbers.
             </p>
           </div>
         </div>
@@ -135,7 +134,7 @@ export function NumerologyGuidePage() {
               <p className="calc-card-desc" data-out-desc="personality"></p>
             </article>
             <article className="calc-result-card">
-              <span className="calc-card-kicker">Personal Year · 2026</span>
+              <span className="calc-card-kicker">Personal Year <span data-personal-year-label="" /></span>
               <strong className="calc-card-value" data-out="personalYear">
                 —
               </strong>
@@ -382,7 +381,7 @@ export function LifePathGuidePage() {
           </div>
         </div>
         <div className="guide-tool-panel" data-lifepath-calc="">
-          <form className="guide-calc-form guide-calc-form-compact" noValidate>
+          <form className="guide-calc-form guide-calc-form-compact">
             <div>
               <label htmlFor="lp-dob">Date of birth</label>
               <input id="lp-dob" name="dob" type="date" max="2099-12-31" required />
@@ -391,13 +390,13 @@ export function LifePathGuidePage() {
               Calculate Life Path
             </button>
           </form>
-          <div className="lp-result-spotlight" data-lp-output="" hidden>
+          <div className="lp-result-spotlight" data-lp-output="" tabIndex={-1} aria-labelledby="lp-result-heading" hidden>
             <div className="lp-result-badge">
               <span>Your Life Path</span>
               <strong data-lp-num="">—</strong>
             </div>
             <div>
-              <h3 data-lp-title=""></h3>
+              <h3 id="lp-result-heading" data-lp-title=""></h3>
               <p className="editorial-meta-line" data-lp-steps=""></p>
               <p data-lp-overview=""></p>
               <p className="lp-subdetail">
@@ -405,7 +404,7 @@ export function LifePathGuidePage() {
               </p>
               <p className="lp-subdetail">
                 <strong>Growth edge:</strong> <span data-lp-challenges=""></span>
-              </p>
+              </p><a data-lp-link="">Read my number’s meaning</a>
             </div>
           </div>
         </div>
@@ -483,6 +482,7 @@ export function TarotGuidePage() {
             </p>
             <div className="actions">
               <Button href="#tarot-draw">Draw a reflection spread</Button>
+              <Button secondary href="#major-arcana-heading">Find a card</Button>
               <Button secondary href="/services/tarot-reading">
                 Book a Tarot reading
               </Button>
@@ -574,7 +574,7 @@ export function TarotGuidePage() {
               type="search"
               placeholder="Filter cards by name or theme…"
               data-arcana-filter=""
-            />
+            /><button type="button" className="outline" data-arcana-clear="" hidden>Clear filter</button><p role="status" data-arcana-empty=""></p>
           </div>
         </div>
         <div className="editorial-card-grid editorial-card-grid-3" data-arcana-grid="">
@@ -810,7 +810,7 @@ export function ZodiacSignsPage() {
                 <circle cx="248" cy="248" r="4.5" fill="currentColor" />
               </g>
             </svg>
-            <button type="button" className="zodiac-wheel-replay" data-zodiac-replay="">
+            <button type="button" className="zodiac-wheel-replay" data-zodiac-replay="" hidden>
               Replay Celestial Wheel
             </button>
           </figure>

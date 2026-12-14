@@ -14,12 +14,8 @@ if (timeline) {
     initProcessTimeline(timeline, reduce),
   );
 }
-const gallery = document.querySelector<HTMLElement>('.consultation-choices');
-if (gallery) {
-  void import('./consultation-gallery').then(({ initConsultationGallery }) =>
-    initConsultationGallery(gallery),
-  );
-}
+const field = document.querySelector<HTMLElement>('.symbol-field');
+if (field) void import('./symbol-field').then(({ initField }) => initField(field, reduce));
 const loadEditorialMotion = () => {
   void import('./editorial-motion').then(({ initEditorialMotion }) => initEditorialMotion(reduce));
 };

@@ -14,27 +14,28 @@ import { articles } from './journal';
 import { phonePattern, phoneValidationMessage, propertyTypes } from './enquiry';
 import { profile } from './profile';
 import { offerings, servicePath } from './offerings';
-import { VaastuCompassSection } from './vastu-compass-section';
+import { CompassPreview } from './vastu-compass-section';
 
 export function HomeHero() {
   return (
     <section className="studio-hero" aria-labelledby="consultation-title">
       <div className="studio-hero-intro">
-        <h1 id="consultation-title">
-          <span>Vaastu for the spaces</span>{' '}
-          <em>you live and work in.</em>
-        </h1>
-        <p className="studio-hero-description">
-          Explore <a href="/services">consultations and readings</a> for your home, workspace or personal questions.
-          You can also try our <a href="/numerology#numerology-calculator">numerology calculator</a>.
-        </p>
+        <h1 id="consultation-title">Vaastu, numerology and <em>personal readings in Thane West.</em></h1>
+        <p className="studio-hero-description">Start with a question about your space, a name or a decision. Explore <a href="/services">consultations and readings</a> or try the <a href="/numerology#numerology-calculator">numerology calculator</a>.</p>
         <div className="studio-hero-actions">
           <a className="studio-hero-book" href="/appointment">Request a consultation <Arrow /></a>
           <WhatsAppLink />
-        <div className="studio-hero-gallery" aria-hidden="true">
-        <div><Picture name="numbers" decorative sizes="28vw" /></div>
-        <div><Picture name="practice" decorative priority sizes="(max-width: 640px) 62vw, 43vw" /></div>
-        <div><Picture name="cards" decorative sizes="28vw" /></div>
+        </div>
+      </div>
+      <div className="symbol-field">
+        <div className="symbol-orbit" aria-hidden="true"><span className="rose-needle" /></div>
+        <div className="symbol-scene" aria-hidden="true">
+          {['N','7','2','E','5','10','3','S','8','4','W','9','1','6'].map((glyph, i) => {
+            const positions = [[49,12],[68,16],[81,26],[88,49],[76,65],[69,83],[52,69],[47,88],[26,80],[19,66],[11,48],[21,28],[33,16],[34,40]];
+            return <span key={glyph} className={/[NEWS]/.test(glyph) ? 'symbol-direction' : 'symbol-number'} style={{left: positions[i][0]+'%', top: positions[i][1]+'%', animationDelay: -i*1.7+'s', animationDuration: (5+i%4)+'s'}}>{glyph}</span>;
+          })}
+        </div>
+        <button className="symbol-toggle" type="button" aria-pressed="false" hidden>Pause motion</button>
       </div>
     </section>
   );
@@ -61,18 +62,7 @@ function ConsultationChoices() {
             <Button secondary href="/services">
               All services
             </Button>
-            <div className="consultation-gallery-controls" hidden>
-              <button
-                type="button"
-                aria-label="Previous consultation"
-                aria-controls="consultation-cards"
-              >
-                <Arrow />
-              </button>
-              <button type="button" aria-label="Next consultation" aria-controls="consultation-cards">
-                <Arrow />
-              </button>
-            </div>
+
           </div>
         </div>
         <div className="consultation-gallery" id="consultation-cards" data-lenis-prevent-horizontal="">
@@ -483,7 +473,7 @@ export function Home() {
           })}
         </div>
       </section>
-      <VaastuCompassSection compact />
+      <CompassPreview id="vastu-compass" />
       <section className="section numerology-home" id="numerology" aria-labelledby="numerology-title">
         <div className="wrap principles-layout">
           <div>

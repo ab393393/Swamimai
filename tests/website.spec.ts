@@ -212,12 +212,11 @@ test('mobile, tablet and desktop fit, keyboard navigation, finder and gallery', 
     }
   }
   await page.goto('/');
-  const desktopServices = page.locator('.wide-nav .services-dropdown');
-  await expect(page.locator('.wide-nav .services-dropdown + a')).toHaveText('Crystals & Rudraksha');
-  await desktopServices.locator('summary').click();
-  await expect(desktopServices.getByRole('link')).toHaveCount(14);
+  const desktopToggle = page.getByRole('button', { name: 'Toggle Numerology menu' });
+  await desktopToggle.click();
+  await expect(desktopToggle).toHaveAttribute('aria-expanded', 'true');
   await page.keyboard.press('Escape');
-  await expect(desktopServices.getByRole('link')).toHaveCount(0);
+  await expect(desktopToggle).toHaveAttribute('aria-expanded', 'false');
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   const menu = page.locator('.mobile-menu > summary');
@@ -227,17 +226,7 @@ test('mobile, tablet and desktop fit, keyboard navigation, finder and gallery', 
   await page.keyboard.press('Escape');
   await expect(menu).toBeFocused();
   await page.keyboard.press('Enter');
-  const dropdown = page.locator('.mobile-menu .services-dropdown');
-  const trigger = dropdown.locator('summary');
-  await expect(dropdown.getByRole('link')).toHaveCount(0);
-  await trigger.focus();
-  await page.keyboard.press('Enter');
-  await expect(dropdown.getByRole('link')).toHaveCount(14);
-  await expect(dropdown.getByRole('link', { name: 'All services' })).toHaveAttribute(
-    'href',
-    '/services',
-  );
-  await dropdown.getByRole('link', { name: 'Vaastu consultation', exact: true }).click();
+  await page.locator('.mobile-menu').getByRole('link', {name:'Vaastu',exact:true}).click();
   await expect(page).toHaveURL(/\/services\/vastu$/);
   await page.goto('/services');
   await page.getByLabel('Find a consultation').fill('xyz');
@@ -453,19 +442,18 @@ test('answer-first copy and visible FAQ details match structured data', async ({
   });
 });
 
-test('Hero gallery supports motion preferences and the calendar displays a static festival message', async ({
+test('Hero symbols respect motion preferences and the calendar displays a static festival message', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
-  const gallery = page.locator('.studio-hero-gallery');
-  await expect(gallery.locator('img')).toHaveCount(3);
-  await expect(gallery.locator('div').first()).toHaveCSS('animation-name', 'hero-arrive');
+  const symbols = page.locator('.symbol-scene span');
+  await expect(symbols).toHaveCount(14);
+  await expect(symbols.first()).toHaveCSS('animation-name', 'symbol-drift');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(gallery.locator('div').first()).toHaveCSS('animation-name', 'none');
-  await expect(page).toHaveTitle('Numerology & Vaastu in Thane West | Swamimai Vaastu');
-  await expect(page.locator('h1')).toHaveText('Vaastu for the spaces you live and work in.');
+  await expect(symbols.first()).toHaveCSS('animation-name', 'none');
+  await expect(page.locator('h1')).toHaveText('Vaastu, numerology and personal readings in Thane West.');
   for (const name of [
     'Choose a consultation',
     'Vaastu consultations',
@@ -548,9 +536,6 @@ test('mobile navigation fits at 320px with enlarged text and dismisses when focu
   const menu = page.locator('.mobile-menu');
   const navButton = menu.locator(':scope > summary');
   await navButton.focus();
-  await page.keyboard.press('Enter');
-  const services = menu.locator('.services-dropdown > summary');
-  await services.focus();
   await page.keyboard.press('Enter');
   await expect(menu.getByRole('link', { name: 'All services' })).toBeVisible();
   for (const locator of [
@@ -674,18 +659,11 @@ test('services and WhatsApp use pointer feedback while keyboard and reduced moti
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
-  const disclosure = page.locator('.wide-nav .services-dropdown');
-  const summary = disclosure.locator('summary');
-  const chevron = disclosure.locator('.services-chevron');
-  const duration = () =>
-    chevron.evaluate((element) => getComputedStyle(element, '::before').transitionDuration);
-  await summary.click();
-  await expect(disclosure.getByRole('link', { name: 'All services' })).toBeVisible();
-  expect(await duration()).toBe('0.15s');
-  await summary.focus();
-  await page.keyboard.press('Enter');
-  await expect(disclosure).not.toHaveAttribute('open', '');
-  expect(await duration()).toBe('0s');
+  const toggle = page.getByRole('button', { name:'Toggle Numerology menu' });
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded','true');
+  await page.keyboard.press('Escape');
+  await expect(toggle).toBeFocused();
   const whatsapp = page.locator('.studio-hero [data-track="whatsapp"]');
   const arrow = whatsapp.locator('svg');
   await whatsapp.hover();
@@ -698,9 +676,8 @@ test('services and WhatsApp use pointer feedback while keyboard and reduced moti
   await expect(arrow).toHaveCSS('transform', 'none');
   await page.mouse.move(0, 200);
   await page.mouse.up();
-  await summary.click();
-  await expect(disclosure).toHaveAttribute('open', '');
-  expect(await duration()).toBe('0s');
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded','true');
 });
 
 test('editorial motion follows the scroll and cleans up when reduced motion changes', async ({
@@ -713,7 +690,7 @@ test('editorial motion follows the scroll and cleans up when reduced motion chan
   await expect(root).toHaveClass(/\blenis\b/);
   const mast = page.locator('.mast');
   const headerTop = await mast.evaluate((element) => element.getBoundingClientRect().top);
-  const choices = page.locator('.consultation-choices h2');
+  const choices = page.locator('.practice-introduction h2');
   await expect(choices).toHaveAttribute('data-reveal-pending', '');
   await page.mouse.move(20, 450);
   await page.mouse.wheel(0, 620);
@@ -801,102 +778,14 @@ test('editorial hovers, sticky media and the FAQ preserve native interaction', a
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
 });
 
-test('the consultation gallery pins on a short desktop and remains browsable without pinning', async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 828, height: 548 });
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('/#choose-a-consultation');
-
-  const section = page.locator('#choose-a-consultation');
-  const panel = section.locator('.consultation-index');
-  const gallery = section.locator('.consultation-gallery');
-  await expect(section).toHaveAttribute('data-scroll-gallery', '');
-  const { start, distance } = await panel.evaluate((element) => {
-    const viewport = element.querySelector('.consultation-gallery')!;
-    const header = document.querySelector('.mast-inner')!;
-    const inset = Math.round(header.getBoundingClientRect().bottom + 16);
-    return {
-      start: scrollY + element.getBoundingClientRect().top - inset,
-      distance: viewport.scrollWidth - viewport.clientWidth,
-    };
-  });
-  expect(distance).toBeGreaterThan(200);
-  const move = (ratio: number) =>
-    page.evaluate((offset) => scrollTo(0, offset), start + distance * ratio);
-  const offset = () => gallery.evaluate((element, width) => element.scrollLeft / width, distance);
-
-  await move(0.15);
-  await expect(panel).toHaveCSS('position', 'fixed');
-  await expect.poll(offset).toBeCloseTo(0.15, 1);
-  const top = await panel.evaluate((element) => element.getBoundingClientRect().top);
-  await page.mouse.move(400, 250);
-  let previousOffset = await offset();
-  const byWheel = Math.round(distance * 0.12);
-  for (const amount of [byWheel, byWheel, -byWheel]) {
-    const target = previousOffset + amount / distance;
-    await page.mouse.wheel(0, amount);
-    await expect.poll(offset).toBeCloseTo(target, 1);
-    await expect(page.locator('html')).not.toHaveClass(/\blenis-smooth\b/);
-    const current = await offset();
-    expect(Math.sign(current - previousOffset)).toBe(Math.sign(amount));
-    expect(await panel.evaluate((element) => element.getBoundingClientRect().top)).toBeCloseTo(top, 0);
-    previousOffset = current;
+test('consultation choices fit a desktop grid and remain reachable on mobile', async ({ page }) => {
+  await page.goto('/');
+  const grid = page.locator('.consultation-grid');
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(grid.locator('a')).toHaveCount(4);
+    expect(await grid.evaluate(e => e.scrollWidth <= e.clientWidth + 1)).toBe(true);
   }
-  const reiki = section.getByRole('link', { name: 'Reiki', exact: true });
-  const allServices = section.getByRole('link', { name: 'All services', exact: true });
-  await allServices.focus();
-  await expect(allServices).toBeFocused();
-  for (const name of [
-    'Previous consultation',
-    'Next consultation',
-    'Numerology',
-    'Vaastu',
-    'Tarot reading',
-    'Reiki',
-  ]) {
-    await page.keyboard.press('Tab');
-    await expect(
-      section.getByRole(/consultation$/.test(name) ? 'button' : 'link', { name, exact: true }),
-    ).toBeFocused();
-  }
-  await expect(reiki).toBeFocused();
-  await expect
-    .poll(() =>
-      reiki.evaluate((link) => {
-        const card = link.closest('.consultation-choice')!.getBoundingClientRect();
-        const visible = link.closest('.consultation-gallery')!.getBoundingClientRect();
-        return card.left >= visible.left - 1 && card.right <= visible.right + 1;
-      }),
-    )
-    .toBe(true);
-
-  await move(0.2);
-  await expect.poll(offset).toBeCloseTo(0.2, 1);
-  await move(1.15);
-  await expect(panel).not.toHaveCSS('position', 'fixed');
-  await expect.poll(offset).toBeCloseTo(1, 2);
-
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(section).not.toHaveAttribute('data-scroll-gallery', '');
-  await expect(panel).not.toHaveCSS('position', 'fixed');
-  await expect(gallery).toHaveCSS('overflow-x', 'auto');
-  const previous = section.getByRole('button', { name: 'Previous consultation' });
-  await previous.focus();
-  await gallery.evaluate((element) => (element.scrollLeft = 0));
-  await expect(previous).toBeDisabled();
-  await section.getByRole('button', { name: 'Next consultation' }).click();
-  await expect.poll(offset).toBeGreaterThan(0.3);
-  await previous.click();
-  await expect.poll(offset).toBe(0);
-
-  await page.setViewportSize({ width: 375, height: 812 });
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await expect(gallery).toHaveCSS('overflow-x', 'auto');
-  await expect(section).not.toHaveAttribute('data-scroll-gallery', '');
-  expect(await gallery.evaluate((element) => element.scrollWidth - element.clientWidth)).toBeGreaterThan(
-    200,
-  );
 });
 
 test('the homepage keyword underline draws once and stays visible with reduced motion', async ({

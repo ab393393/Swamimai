@@ -1,6 +1,7 @@
 import React from 'react';
 import { photos, profile, type Photo } from './profile';
 import { offerings, servicePath, findOffering, type Offering } from './offerings';
+import { JournalAid } from './journal-aids';
 import { articles, type Article } from './journal';
 import { generalFaq, policies } from './information';
 import { Home } from './home';
@@ -12,11 +13,11 @@ import {
 } from './editorial-guides';
 import { serviceGuides } from './service-guides';
 import { Booking } from './booking';
-import { VaastuCompassSection } from './vastu-compass-section';
+import { CompassPreview, VaastuCompassSection } from './vastu-compass-section';
 import {
   Arrow,
   Button,
-  ContactChannels,
+  WhatsAppLink,
   Crumbs,
   EndNote,
   Faq,
@@ -88,6 +89,7 @@ function Services() {
             </a>
           ))}
         </nav>
+        <div className="question-routes"><h2>What brings you here?</h2><a href="/services/name-numerology">I’m comparing two spellings</a><a href="/services/vastu">I’m planning a room or renting a flat</a><a href="/services/tarot-reading">I have a decision to reflect on</a></div>
         <div className="search-box directory-search" hidden data-search-box="">
           <label htmlFor="search-services">Find a consultation</label>
           <input type="search" id="search-services" autoComplete="off" />
@@ -169,8 +171,22 @@ function Products() {
 function offeringFaq(o: Offering): [string, string][] {
   const existing = ['face-reading', 'healing-codes'].includes(o.slug) ? o.faq.slice(0, 1) : o.faq;
   const { faq, decision } = serviceGuides[o.slug];
+  if (o.slug === 'face-reading' && decision) return [faq, decision.faq];
   return decision ? [...existing, faq, decision.faq] : [...existing, faq];
 }
+const sessionOpenings: Record<string, string> = {
+  numerology: 'Bring one question about your name and birth date together. A full reading gives you room to discuss how the two calculations relate.',
+  'name-numerology': 'Comparing “Riya” with “Ria”? Bring both spellings as you would actually use them and discuss how each is interpreted.',
+  'mobile-numerology': 'Comparing two candidates ending in ••27 and ••42? Keep the complete numbers for the private session.',
+  'vedic-numerology': 'For a birth day of 24, adding 2 and 4 gives a Moolank of 6. Explore how the practitioner reads that alongside the full birth date.',
+  'numero-vastu': 'If you are choosing a flat, bring two questions: one about the flat number and one about how the entrance and rooms fit your routine.',
+  'tarot-reading': 'Bring one choice you can act on. A private reading gives you time to discuss the cards with Vandana and follow up on an image that matters to you.',
+  reiki: 'Start by discussing your intention, what participation involves and whether the session format feels comfortable to you.',
+  'lal-kitab': 'Bring one traditional suggestion you would like explained. Ask about its purpose, what it involves and how it fits your circumstances.',
+  switchwords: 'Bring a theme such as patience before a difficult conversation. Explore a short phrase you can use as a reminder.',
+  'healing-codes': 'Bring a sequence you have encountered and ask how it is used as a symbolic prompt in the practice.',
+  'face-reading': 'Ask about the reading format first. You can enquire about your own session without sending a photo.',
+};
 function Detail({ o }: { o: Offering }) {
   const product = o.group === 'Objects';
   const guide = serviceGuides[o.slug];
@@ -187,7 +203,7 @@ function Detail({ o }: { o: Offering }) {
               </a>
             </p>
             <h1>{title}</h1>
-            <p>{o.summary}</p>
+            <p>{sessionOpenings[o.slug] || o.summary}</p>
             {!product && (
               <a className="detail-location" href="/contact">
                 <Icon kind="pin" /> Thane West, Maharashtra
@@ -208,7 +224,7 @@ function Detail({ o }: { o: Offering }) {
           </figure>
         </div>
       </section>
-      <aside className="wrap offering-overview" aria-label="At a glance">
+      {product && <aside className="wrap offering-overview" aria-label="At a glance">
         <h2>At a glance</h2>
         <dl>
           <div>
@@ -228,7 +244,7 @@ function Detail({ o }: { o: Offering }) {
             </dd>
           </div>
         </dl>
-      </aside>
+      </aside>}
       <div className="wrap editorial">
         <nav className="editorial-index" aria-label="On this page">
           <h2>On this page</h2>
@@ -253,6 +269,7 @@ function Detail({ o }: { o: Offering }) {
           <section className="answer-panel" id="quick-answer">
             <h2>{guide.question}</h2>
             <p>{guide.answer}</p>
+            {o.slug === 'vastu' && <Button href={requestPath(o)} consultation>Discuss your property</Button>}
           </section>
           {o.slug === 'vastu' && (
             <section aria-labelledby="scope-heading" className="detail-scopes">
@@ -285,9 +302,10 @@ function Detail({ o }: { o: Offering }) {
                   movable furniture and describe the everyday problem you want to solve.
                 </p>
               </div>
-              <VaastuCompassSection id="compass" />
+              <CompassPreview id="compass" />
             </section>
           )}
+          {product && <JournalAid slug={o.slug === 'crystals' ? 'asking-about-a-crystal' : 'choosing-rudraksha-beads'} />}
           <section id="fit">
             <h2>{product ? 'Choosing a piece' : 'Who it suits'}</h2>
             <p>{o.audience}</p>
@@ -295,11 +313,11 @@ function Detail({ o }: { o: Offering }) {
           <section id="expect">
             <h2>{product ? 'What to ask' : 'What to expect'}</h2>
             <p>{o.session}</p>
-            <ul>
+            {product && <ul>
               {o.prompts.map((q) => (
                 <li key={q}>{q}</li>
               ))}
-            </ul>
+            </ul>}
           </section>
           {guide.decision && (
             <section id="examples">
@@ -317,7 +335,7 @@ function Detail({ o }: { o: Offering }) {
           )}
           <section id="prepare">
             <h2>Before you enquire</h2>
-            <p>{o.prepare}</p>
+            {product && <p>{o.prepare}</p>}
             <ul className="prep-list">
               {guide.checklist.map((item) => (
                 <li key={item}>{item}</li>
@@ -353,27 +371,29 @@ function Detail({ o }: { o: Offering }) {
   );
 }
 function Journal() {
+  const topics = [...new Set(articles.map(a => a.category))];
   return (
     <>
       <PageTop
-        title="The journal"
+        title="Vaastu, numerology and tarot guides"
         intro="Practical reading for your first consultation, your space and the objects you choose to keep."
       />
-      <div className="wrap article-grid">
-        {articles.map((a) => (
+      <nav className="wrap topic-nav" aria-label="Journal topics">{topics.map(t => <a key={t} href={'#topic-'+t.toLowerCase()}>{t}</a>)}</nav>
+      {topics.map(t => <section key={t} id={'topic-'+t.toLowerCase()} className="wrap journal-topic"><h2>{t}</h2><div className="article-grid">
+        {articles.filter(a => a.category === t).map((a) => (
           <a key={a.slug} className="service-tile" href={'/blog/' + a.slug}>
             <div className="tile-img">
               <Picture name={a.photo} />
             </div>
             <p className="meta">{a.category}</p>
             <div className="tile-caption">
-              <h2>{a.name}</h2>
+              <h3>{a.name}</h3>
               <Arrow diagonal />
             </div>
             <p>{a.description}</p>
           </a>
         ))}
-      </div>
+      </div></section>)}
     </>
   );
 }
@@ -399,6 +419,7 @@ function Story({ a }: { a: Article }) {
         <IllustrationCaption name={a.photo} />
       </figure>
       <div className="prose">
+        <JournalAid slug={a.slug} />
         {a.sections.map(([h, p]) => (
           <section key={h}>
             <h2>{h}</h2>
@@ -487,9 +508,9 @@ function About() {
     <>
       <section className="wrap detail-hero">
         <div>
-          <h1>About the practice</h1>
+          <h1>Meet Vandana Surti</h1>
           <p>
-            Swamimai Vaastu brings <a href="/services#numerology">numerology consultations</a>, Vaastu
+            Vandana Surti offers <a href="/services#numerology">numerology consultations</a>, Vaastu
             and traditional readings together in Thane West. The practice also welcomes enquiries about
             crystals and Rudraksha.
           </p>
@@ -545,9 +566,9 @@ function Contact() {
             Choose a topic and one way for the practitioner to reply. A preferred date helps start the
             conversation.
           </p>
-          <Button href="/appointment" consultation>
+          <div className="actions"><Button href="/appointment" consultation>
             Open the enquiry form
-          </Button>
+          </Button><WhatsAppLink /></div>
         </div>
         <div>
           <h2>Visit the practice</h2>
@@ -558,7 +579,7 @@ function Contact() {
             <Icon kind="clock" /> {profile.hours}
           </p>
           <p>Confirm the appointment and meeting details before travelling.</p>
-          <ContactChannels />
+          <a href={profile.map}>View the practice on Google Maps <Arrow diagonal /></a>
         </div>
       </section>
     </>
@@ -700,7 +721,7 @@ export const pages: Page[] = [
       <>
         <PageTop
           title="3D Vaastu Directional Compass"
-          intro="Spin the mandala compass, inspect each direction’s element and Pranic flow, or rotate your floor plan entrance to see how rooms align."
+          intro="Set your entrance bearing manually or use a supported phone sensor. Select a sector to explore its traditional Vaastu interpretation."
         />
         <VaastuCompassSection id="compass" />
         <EndNote

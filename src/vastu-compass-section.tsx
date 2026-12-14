@@ -2,39 +2,22 @@ import React from 'react';
 import { VAASTU_ZONES, VAASTU_ZONE_MAP } from './vastu-compass-data';
 import { Button } from './components';
 
-export function VaastuCompassSection({
-  id = 'vastu-compass',
-  compact = false,
-}: {
-  id?: string;
-  compact?: boolean;
-}) {
+export function CompassPreview({ id }: { id: string }) {
+  return <aside id={id} className="wrap compass-preview"><span aria-hidden="true" className="compass-mark">✥</span><div><h2>Explore the Vaastu compass</h2><p>Set an entrance bearing and explore the traditional meanings of eight directions.</p></div><Button secondary href="/vastu-compass">Open the compass</Button></aside>;
+}
+
+export function VaastuCompassSection({ id }: { id: string }) {
   const initial = VAASTU_ZONE_MAP.NE;
 
   return (
     <section
-      className={compact ? 'section wrap vastu-compass-section' : 'wrap vastu-compass-section'}
+      className="wrap vastu-compass-section"
       id={id}
-      aria-labelledby="vastu-compass-heading"
+      aria-label="Interactive 3D Vaastu compass"
     >
-      <div className="section-head">
-        <div>
-          <p className="guide-eyebrow">Vaastu Purusha Mandala · Spatial Tool</p>
-          <h2 id="vastu-compass-heading">Interactive 3D Vaastu compass</h2>
-          <p className="vastu-compass-lead">
-            Orbit the 3D brass mandala compass, click any directional sector, or rotate your home
-            entrance angle to see how Pranic light, thermal warmth, and Pancha Bhuta elements flow
-            across a living space.
-          </p>
-        </div>
-        <Button secondary href={compact ? '/vastu-compass' : '/services/vastu'}>
-          {compact ? 'Explore the full Vaastu compass' : 'Vaastu consultation guide'}
-        </Button>
-      </div>
-
       <div className="vastu-compass-tool" data-vastu-compass="">
         <div className="vastu-stage">
-          <div className="vastu-stage-badge">
+          <div className="vastu-stage-badge"><h2 className="sr-only">Direction explorer</h2>
             <strong>8-Direction Energy Mandala</strong>
             <span>Click a wedge, slide your bearing, or use Live Compass</span>
           </div>
@@ -67,7 +50,7 @@ export function VaastuCompassSection({
               <div className="vastu-dock-controls">
                 <label className="vastu-facing-control">
                   <span>
-                    Your Direction <strong data-facing-label="">0° N</strong>
+                    Entrance bearing <strong data-facing-label="">0° N</strong>
                   </span>
                   <input
                     type="range"
@@ -76,7 +59,7 @@ export function VaastuCompassSection({
                     step={1}
                     defaultValue={0}
                     data-facing-slider=""
-                    aria-label="Rotate compass to your facing direction in degrees"
+                    aria-label="Entrance bearing in degrees"
                   />
                 </label>
                 <div className="vastu-dock-actions">
@@ -118,6 +101,7 @@ export function VaastuCompassSection({
                 <span data-out-range="">{initial.rangeLabel}</span> ·{' '}
                 <span data-out-element="">{initial.element}</span>
               </p>
+              <p className="meta">Sector you’re exploring</p>
               <h3>
                 <span data-out-name="">{initial.name}</span> —{' '}
                 <em data-out-sanskrit="">{initial.sanskrit}</em>
@@ -130,7 +114,7 @@ export function VaastuCompassSection({
 
           <div className="vastu-readout-grid">
             <div>
-              <h4>Directional Energy Flow</h4>
+              <h4>Traditional interpretation</h4>
               <p data-out-summary="">{initial.energySummary}</p>
               <h4 className="vastu-subhead">Practical Non-Structural Tip</h4>
               <p data-out-tip="">{initial.balanceTips}</p>

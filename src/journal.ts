@@ -79,12 +79,12 @@ export const articles: Article[] = [
     related: 'tarot-reading',
     sections: [
       [
-        'Choose a subject you can act on',
-        'A reading can start with something small. You might be preparing for a conversation or choosing how to spend your time. Bringing one subject makes it easier to follow the discussion from the first card to the last. Take a moment to name what you already know about the situation.',
-      ],
-      [
         'Change the shape of the question',
         'Try rewriting “Will this work?” as “What would help me understand my choices here?” The second question gives you more to talk about. You can discuss what a symbol brings to mind, where it seems relevant and where your own experience points elsewhere.',
+      ],
+      [
+        'Choose a subject you can act on',
+        'A reading can start with something small. You might be preparing for a conversation or choosing how to spend your time. Bringing one subject makes it easier to follow the discussion from the first card to the last. Take a moment to name what you already know about the situation.',
       ],
       [
         'Keep the focus personal',

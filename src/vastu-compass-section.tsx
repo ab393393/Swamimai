@@ -27,8 +27,8 @@ export function VaastuCompassSection({
             across a living space.
           </p>
         </div>
-        <Button secondary href="/services/vastu">
-          Vaastu consultation guide
+        <Button secondary href={compact ? '/vastu-compass' : '/services/vastu'}>
+          {compact ? 'Explore the full Vaastu compass' : 'Vaastu consultation guide'}
         </Button>
       </div>
 

@@ -3,7 +3,11 @@ import { phonePattern, phoneValidationMessage } from './enquiry';
 import { initMetrics, emit } from './metrics';
 const reduce = matchMedia('(prefers-reduced-motion:reduce)');
 const aura = document.querySelector<HTMLElement>('.hero-3d-stage');
-if (aura) void import('./hero-3d').then(({ mountHero3D }) => mountHero3D(aura));
+if (aura) {
+  const loadHero = () => void import('./hero-3d').then(({ mountHero3D }) => mountHero3D(aura));
+  if (document.readyState === 'complete') loadHero();
+  else window.addEventListener('load', loadHero, { once: true });
+}
 const timeline = document.querySelector<HTMLElement>('.process-steps');
 if (timeline) {
   void import('./process-timeline').then(({ initProcessTimeline }) =>
@@ -318,6 +322,16 @@ if (
 ) {
   void import('./editorial-tools').then((m) => m.initEditorialTools());
 }
-if (document.querySelector('[data-vastu-compass]')) {
-  void import('./vastu-compass-client').then((m) => m.initVaastuCompass());
+const compass = document.querySelector('[data-vastu-compass]');
+if (compass) {
+  const loadCompass = () => void import('./vastu-compass-client').then((m) => m.initVaastuCompass());
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        observer.disconnect();
+        loadCompass();
+      }
+    }, { rootMargin: '500px' });
+    observer.observe(compass);
+  } else loadCompass();
 }

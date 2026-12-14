@@ -439,7 +439,7 @@ export function Footer() {
       <footer className="foot">
         <div className="wrap foot-top">
           <div>
-            <Brand />
+            <Brand lazy />
             <p>
               Consultations, crystals and Rudraksha
               <br />

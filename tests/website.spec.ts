@@ -180,7 +180,7 @@ test('prerendered routes, internal links, fragments, canonical metadata and secu
   expect(await previewRobots.text()).toBe('User-agent: *\nDisallow: /\n');
   const previewSitemap = await request.get('/sitemap.xml');
   expect(previewSitemap.headers()['x-robots-tag']).toContain('noindex');
-  expect(await previewSitemap.text()).not.toContain('<loc>');
+  expect(await previewSitemap.text()).toBe(await readFile('dist/sitemap.xml', 'utf8'));
   expect(await (await request.head('/sitemap.xml')).body()).toHaveLength(0);
 
   const robots = await readFile('dist/robots.txt', 'utf8');

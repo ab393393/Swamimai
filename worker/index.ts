@@ -5,6 +5,7 @@ import type { Env } from './types';
 import { closedCrawlResponse, holdingResponse } from './holding';
 export { EnquiryRegister } from './register';
 const aliases: Record<string, string> = {
+  '/site.xml': '/sitemap.xml',
   '/home': '/',
   '/consultations': '/services',
   '/services/full-numerology': '/services/numerology',
@@ -316,7 +317,7 @@ async function handle(request: Request, env: Env, ctx: ExecutionContext) {
       new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, HEAD' } }),
       false,
     );
-  if (preview && (path === '/robots.txt' || path === '/sitemap.xml')) {
+  if (preview && path === '/robots.txt') {
     const response = common(closedCrawlResponse(path), false, url.protocol === 'https:');
     return request.method === 'HEAD' ? new Response(null, response) : response;
   }

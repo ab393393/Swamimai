@@ -4,6 +4,7 @@ const publicAssets = new Set([
   '/favicon.ico',
   '/images/favicon.png',
   '/images/swamimai-badge.webp',
+  '/images/swamimai-badge-192.webp',
   '/brand.css',
   '/images/Logo.webp',
   '/images/still-life-520.webp',

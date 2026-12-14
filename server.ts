@@ -8,6 +8,7 @@ const port = Number(process.env.PORT) || 3000;
 const receiptCookie = 'sv-local-receipt';
 
 const aliases: Record<string, string> = {
+  '/site.xml': '/sitemap.xml',
   '/home': '/',
   '/consultations': '/services',
   '/services/full-numerology': '/services/numerology',
@@ -52,6 +53,13 @@ function readCookie(header: string | undefined, name: string): string | undefine
 
 const app = express();
 app.disable('x-powered-by');
+app.use((_req, res, next) => {
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  next();
+});
+app.get('/robots.txt', (_req, res) => {
+  res.type('text/plain').send('User-agent: *\nDisallow: /\n');
+});
 app.use(express.json({ limit: '12kb' }));
 app.use(express.urlencoded({ extended: false, limit: '12kb' }));
 

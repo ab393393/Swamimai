@@ -4194,7 +4194,7 @@ a[data-track='whatsapp']:active,
   padding: clamp(3rem, 6vw, 6.5rem) 0 clamp(2rem, 4vw, 4rem);
 }
 .studio-hero-intro {
-  max-width: 58rem;
+  max-width: 72rem;
   padding-inline: 1.25rem;
   margin-inline: auto;
   text-align: center;
@@ -4203,7 +4203,7 @@ a[data-track='whatsapp']:active,
   max-width: none;
   margin: 0;
   color: #302b3f;
-  font: 500 clamp(2.05rem, 4.7vw, 4.5rem)/1.08 var(--sans);
+  font: 500 clamp(2.05rem, 4.5vw, 4.25rem)/1.08 var(--sans);
   overflow-wrap: anywhere;
   letter-spacing: -.055em;
   text-wrap: balance;

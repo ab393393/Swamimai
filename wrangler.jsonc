@@ -12,7 +12,12 @@
     "vars": { "SITE_ENV": "staging", "PUBLIC_LAUNCH": "coming-soon" },
     "durable_objects": { "bindings": [{ "name": "ENQUIRIES", "class_name": "EnquiryRegister" }] }
   },
-  "vars": { "SITE_ENV": "production", "PUBLIC_LAUNCH": "coming-soon" },
+  // Configure SHEETS_SECRET as an encrypted Worker secret in Cloudflare.
+  "vars": {
+    "SITE_ENV": "production",
+    "PUBLIC_LAUNCH": "coming-soon",
+    "SHEETS_WEBHOOK": "https://script.google.com/macros/s/AKfycbyQWXkw6qsMDEfcqBYHgMvHlI_7lsJUmPiU7vEKZqB2sBAJ5z2XgLfVm8fWCxLsuk3W/exec"
+  },
   "durable_objects": { "bindings": [{ "name": "ENQUIRIES", "class_name": "EnquiryRegister" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["EnquiryRegister"] }],
   "env": { "staging": {

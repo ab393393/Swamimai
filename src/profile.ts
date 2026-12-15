@@ -30,7 +30,7 @@ export const photos = {
 } as const;
 export type Photo = keyof typeof photos;
 export const illustrationCaptions: Record<Photo, string | null> = {
-  architecture: 'Illustrated interior',
+  architecture: null,
   practice: null,
   'still-life': 'Illustrated study of quartz and Rudraksha',
   numbers: 'Illustrated numerology journal',

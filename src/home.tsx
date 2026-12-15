@@ -20,22 +20,29 @@ export function HomeHero() {
   return (
     <section className="studio-hero" aria-labelledby="consultation-title">
       <div className="studio-hero-intro">
-        <h1 id="consultation-title">Vaastu, numerology and <em>personal readings in Thane West.</em></h1>
-        <p className="studio-hero-description">Start with a question about your space, a name or a decision. Explore <a href="/services">consultations and readings</a> or try the <a href="/numerology#numerology-calculator">numerology calculator</a>.</p>
+        <h1 id="consultation-title">
+          Vaastu, numerology and <em>personal readings in Thane West.</em>
+        </h1>
+        <p className="studio-hero-description">
+          Start with a question about your space, a name or a decision. Explore{' '}
+          <a href="/services">consultations and readings</a> or try the{' '}
+          <a href="/numerology#numerology-calculator">numerology calculator</a>.
+        </p>
         <div className="studio-hero-actions">
           <a className="studio-hero-book" href="/appointment">Request a consultation <Arrow /></a>
           <WhatsAppLink />
         </div>
       </div>
-      <div className="symbol-field">
-        <div className="symbol-orbit" aria-hidden="true"><span className="rose-needle" /></div>
-        <div className="symbol-scene" aria-hidden="true">
-          {['N','7','2','E','5','10','3','S','8','4','W','9','1','6'].map((glyph, i) => {
-            const positions = [[49,12],[68,16],[81,26],[88,49],[76,65],[69,83],[52,69],[47,88],[26,80],[19,66],[11,48],[21,28],[33,16],[34,40]];
-            return <span key={glyph} className={/[NEWS]/.test(glyph) ? 'symbol-direction' : 'symbol-number'} style={{left: positions[i][0]+'%', top: positions[i][1]+'%', animationDelay: -i*1.7+'s', animationDuration: (5+i%4)+'s'}}>{glyph}</span>;
-          })}
+      <div className="studio-hero-gallery" aria-hidden="true">
+        <div>
+          <Picture name="numbers" decorative sizes="(max-width: 640px) 42vw, 28vw" />
         </div>
-        <button className="symbol-toggle" type="button" aria-pressed="false" hidden>Pause motion</button>
+        <div>
+          <Picture name="practice" decorative priority sizes="(max-width: 640px) 62vw, 43vw" />
+        </div>
+        <div>
+          <Picture name="cards" decorative sizes="(max-width: 640px) 42vw, 28vw" />
+        </div>
       </div>
     </section>
   );

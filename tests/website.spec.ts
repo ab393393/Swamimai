@@ -442,17 +442,18 @@ test('answer-first copy and visible FAQ details match structured data', async ({
   });
 });
 
-test('Hero symbols respect motion preferences and the calendar displays a static festival message', async ({
+test('Hero gallery respects motion preferences and the calendar displays a static festival message', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
-  const symbols = page.locator('.symbol-scene span');
-  await expect(symbols).toHaveCount(14);
-  await expect(symbols.first()).toHaveCSS('animation-name', 'symbol-drift');
+  const gallery = page.locator('.studio-hero-gallery');
+  await expect(gallery.locator('img')).toHaveCount(3);
+  const firstCard = gallery.locator(':scope > div').first();
+  await expect(firstCard).toHaveCSS('animation-name', 'hero-arrive');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(symbols.first()).toHaveCSS('animation-name', 'none');
+  await expect(firstCard).toHaveCSS('animation-name', 'none');
   await expect(page.locator('h1')).toHaveText('Vaastu, numerology and personal readings in Thane West.');
   for (const name of [
     'Choose a consultation',
